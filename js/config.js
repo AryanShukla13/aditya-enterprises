@@ -1,0 +1,21 @@
+/* Business configuration. Edit here: nothing else in the code needs changing. */
+export const BUSINESS = {
+  name: 'Aditya Enterprises',
+  tagline: 'Electrical, Lighting & Steel Solutions',
+  address: 'Belanganj, Agra, Uttar Pradesh, India',
+  phones: [
+    { display: '98370 20700', tel: '+919837020700' },
+    { display: '94127 50700', tel: '+919412750700' },
+    { display: '87551 24900', tel: '+918755124900' },
+    { display: '63962 30489', tel: '+916396230489' }
+  ],
+  whatsapp: '918755124900',
+  /* Enquiries are addressed to this inbox. */
+  email: 'adityabansal2910@gmail.com',
+  /* Optional: paste a form-handler URL (Formspree, Netlify Forms, your own API, EmailJS REST...).
+     When set, enquiries are POSTed there as JSON and sent without opening the visitor's mail app.
+     When empty, the enquiry is saved in this browser and opened as a pre-filled email. */
+  enquiryEndpoint: '',
+  hours: [['Monday to Saturday', 'To be confirmed'], ['Sunday', 'To be confirmed']],
+  social: { facebook: '', instagram: '', youtube: '' }
+};

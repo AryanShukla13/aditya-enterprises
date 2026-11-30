@@ -1,0 +1,85 @@
+/* Persistent page chrome: header, mobile drawer, search overlay, footer, mobile action bar. */
+import { BUSINESS as B } from './config.js';
+import { quote } from './store.js';
+import { catalog, query, modelLabel, brand } from './data.js';
+import { $, $$, esc, icon } from './ui.js';
+
+const CAT_ICON = { lighting: 'bulb', switches: 'switch', steel: 'gate', protection: 'shield', pipes: 'pipe' };
+
+export function mountChrome() {
+  const { categories, brands } = catalog();
+  const logo = `<a class="logo" href="#/" aria-label="Aditya Enterprises, home"><span class="logo-mark" aria-hidden="true">A</span><span class="logo-t"><b>Aditya Enterprises</b><span>Agra</span></span></a>`;
+
+  $('#hdr').innerHTML = `<div class="wrap hdr-in">${logo}
+    <nav class="nav" aria-label="Main">
+      <a href="#/" data-nav="home">Home</a><a href="#/about" data-nav="about">About Us</a>
+      <div class="dd"><button type="button" data-nav="products" aria-haspopup="true">Our Products ${icon('chev')}</button>
+        <div class="dd-panel"><div class="dd-box">
+          ${categories.map(c => `<a href="#/products/${c.id}"><span class="dd-ico">${icon(CAT_ICON[c.id])}</span><span><b>${esc(c.name)}</b><small>${esc(c.blurb)}</small></span></a>`).join('')}
+        </div></div></div>
+      <a href="#/brands" data-nav="brands">Brands</a><a href="#/showroom" data-nav="showroom">3D Showroom</a>
+      <a href="#/gallery" data-nav="gallery">Gallery</a><a href="#/contact" data-nav="contact">Contact Us</a>
+    </nav>
+    <div class="hdr-actions">
+      <button class="hdr-search" type="button" data-open-search aria-label="Search products">${icon('search')}<span>Search products…</span></button><button class="icon-btn s-icon" type="button" data-open-search aria-label="Search products">${icon('search')}</button>
+      <a class="icon-btn" href="#/quote" aria-label="My quote list"><span>${icon('list')}</span><span class="badge" data-qcount>0</span></a>
+      <a class="btn btn-primary btn-sm" href="#/quote">Get a Quote</a>
+      <button class="icon-btn burger" type="button" id="open-menu" aria-label="Open menu" aria-expanded="false">${icon('menu')}</button>
+    </div></div>`;
+
+  $('#drawer').innerHTML = `<div class="drawer-scrim" data-close></div><div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="drawer-top">${logo}<button class="icon-btn" type="button" data-close aria-label="Close menu">${icon('close')}</button></div>
+    <nav><a href="#/">Home</a><a href="#/about">About Us</a>
+      <details><summary>Our Products ${icon('chev', 'chev')}</summary><div class="sub">${categories.map(c => `<a href="#/products/${c.id}">${esc(c.name)}</a>`).join('')}</div></details>
+      <a href="#/brands">Brands</a><a href="#/showroom">3D Showroom</a><a href="#/gallery">Gallery</a><a href="#/contact">Contact Us</a></nav>
+    <a class="btn btn-primary btn-block" href="#/quote">Request a Quote <span class="badge on" data-qcount style="position:static;transform:none;margin-left:4px;background:#fff;color:var(--maroon)">0</span></a>
+    <div class="phones" style="margin-top:16px">${B.phones.slice(0, 2).map(p => `<a href="tel:${p.tel}">${icon('phone')} ${p.display}</a>`).join('')}</div></div>`;
+
+  $('#search-ov').innerHTML = `<div class="search-box"><div class="search-row">${icon('search')}<input id="q" type="search" placeholder="Search products, brands or model numbers" autocomplete="off" aria-label="Search products"><button class="icon-btn" type="button" data-close aria-label="Close search">${icon('close')}</button></div><div class="search-res" id="q-res"></div></div>`;
+
+  $('#ftr').innerHTML = `<div class="wrap"><div class="ftr-grid">
+    <div><div class="logo" style="color:#fff"><span class="logo-mark" aria-hidden="true">A</span><span class="logo-t"><b>Aditya Enterprises</b><span>Agra</span></span></div>
+      <p>Authorised distributor of electrical, lighting and steel solutions from trusted brands, serving customers from Belanganj, Agra.</p>
+      <div class="socials">${[['facebook', 'Facebook'], ['insta', 'Instagram'], ['youtube', 'YouTube']].map(([k, n]) => `<a href="${B.social[k === 'insta' ? 'instagram' : k] || '#/contact'}" aria-label="${n}" ${B.social[k === 'insta' ? 'instagram' : k] ? 'target="_blank" rel="noopener"' : ''}>${icon(k)}</a>`).join('')}</div></div>
+    <div><h4>Products</h4><ul>${categories.map(c => `<li><a href="#/products/${c.id}">${esc(c.name)}</a></li>`).join('')}</ul></div>
+    <div><h4>Brands</h4><ul>${brands.map(b => `<li><a href="#/brands/${b.id}">${esc(b.name)}</a></li>`).join('')}<li><a href="#/showroom">3D Showroom</a></li><li><a href="#/gallery">Gallery</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li>${esc(B.address)}</li>${B.phones.map(p => `<li><a href="tel:${p.tel}">${p.display}</a></li>`).join('')}<li><a href="mailto:${B.email}">${esc(B.email)}</a></li></ul></div></div>
+    <div class="copy"><span>© ${new Date().getFullYear()} Aditya Enterprises. All brand names and logos belong to their respective owners.</span><span>Prices on request. Please request a quote.</span></div></div>`;
+
+  $('#mbar').innerHTML = `<a href="tel:${B.phones[0].tel}">${icon('phone')} Call</a><a href="https://wa.me/${B.whatsapp}?text=${encodeURIComponent('Hello Aditya Enterprises, I would like to enquire about your products.')}" target="_blank" rel="noopener">${icon('chat')} WhatsApp</a><a class="q" href="#/quote">${icon('list')} Quote <span class="badge" data-qcount>0</span></a>`;
+
+  /* quote counter */
+  const paint = () => $$('[data-qcount]').forEach(el => { const n = quote.count(); el.textContent = n; el.classList.toggle('on', n > 0 || el.closest('.drawer')); });
+  quote.subscribe(paint); paint();
+
+  /* header scrolled state */
+  const hdr = $('#hdr'); const onScroll = () => hdr.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* drawer */
+  const drawer = $('#drawer'); const openD = o => { drawer.classList.toggle('open', o); drawer.setAttribute('aria-hidden', String(!o)); document.body.style.overflow = o ? 'hidden' : ''; $('#open-menu').setAttribute('aria-expanded', String(o)); };
+  $('#open-menu').onclick = () => openD(true);
+  drawer.addEventListener('click', e => { if (e.target.closest('[data-close]') || e.target.closest('a')) openD(false); });
+
+  /* search overlay */
+  const ov = $('#search-ov'), input = $('#q', ov), res = $('#q-res', ov);
+  const openS = o => { ov.classList.toggle('open', o); document.body.style.overflow = o ? 'hidden' : ''; if (o) { input.value = ''; res.innerHTML = hint(); setTimeout(() => input.focus(), 30); } };
+  const hint = () => `<div class="sr-empty">Try “downlight”, “batten”, “Dizly” or a model number.</div>`;
+  $$('[data-open-search]').forEach(b => { b.onclick = () => openS(true); });
+  ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('[data-close]') || e.target.closest('a')) openS(false); });
+  let t; input.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => {
+    const q = input.value.trim(); if (!q) { res.innerHTML = hint(); return; }
+    const list = query({ q }).slice(0, 8);
+    res.innerHTML = list.length ? list.map(p => `<a class="sr-item" href="#/product/${p.id}"><img src="${esc(p.images[0] || '')}" alt=""><span><b>${esc(p.name)}</b><small>${esc(brand(p.brand)?.short)} · ${esc(modelLabel(p))}</small></span></a>`).join('') + `<a class="sr-item" href="#/products?q=${encodeURIComponent(q)}"><span><b>See all results for “${esc(q)}”</b></span></a>` : `<div class="sr-empty">No products match “${esc(q)}”.</div>`;
+  }, 120); });
+  input.addEventListener('keydown', e => { if (e.key === 'Enter' && input.value.trim()) { location.hash = '#/products?q=' + encodeURIComponent(input.value.trim()); openS(false); } });
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape') { openS(false); openD(false); $('#lightbox').classList.remove('open'); document.body.style.overflow = ''; }
+    if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); openS(true); }
+  });
+  $('#lightbox').addEventListener('click', e => { if (e.target.tagName !== 'IMG') { $('#lightbox').classList.remove('open'); document.body.style.overflow = ''; } });
+}
+
+export function markNav(key) {
+  $$('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === key));
+}
