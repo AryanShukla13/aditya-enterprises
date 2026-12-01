@@ -23,8 +23,10 @@ export async function render(root) {
 
   <section class="brands-strip" aria-label="Brands we distribute"><div class="wrap"><span class="bs-label">Authorised distributor</span><div class="bs-logos">
     <a class="bs-logo" href="#/brands/panasonic" aria-label="Panasonic Lighting"><img src="assets/brand/logo-panasonic.svg" alt="Panasonic"></a>
+    <a class="bs-logo" href="#/brands/anchor" aria-label="Anchor by Panasonic"><img src="assets/brand/logo-anchor.png" alt="Anchor by Panasonic"></a>
 
     <a class="bs-logo" href="#/brands/legrand" aria-label="Legrand"><img src="assets/brand/logo-legrand.svg" alt="Legrand"></a>
+    <a class="bs-logo" href="#/brands/jindal" aria-label="Jindal Poly Tubes Private Limited"><img src="assets/brand/logo-jindal.png" alt="Jindal Poly Tubes (JPL)"></a>
 
   </div></div></section>
 

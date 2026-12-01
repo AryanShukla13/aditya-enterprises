@@ -1,7 +1,7 @@
 import { catalog } from '../data.js';
 import { esc, icon, setMeta, reveal } from '../ui.js';
 
-const LOGO = { panasonic: 'assets/brand/logo-panasonic.svg', legrand: 'assets/brand/logo-legrand.svg' };
+const LOGO = { panasonic: 'assets/brand/logo-panasonic.svg', anchor: 'assets/brand/logo-anchor.png', legrand: 'assets/brand/logo-legrand.svg', jindal: 'assets/brand/logo-jindal.png' };
 
 export async function render(root, { args }) {
   /* #/brands/<id> shows that brand's products via the catalogue view */

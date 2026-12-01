@@ -1,4 +1,4 @@
-# Aditya Enterprises: catalogue, 3D showroom and quote website
+# Aditya Enterprises: catalogue, showroom and quote website
 
 Static, no build step. Plain ES modules, so serve it over HTTP:
 
@@ -12,7 +12,8 @@ Deploy by uploading the folder to any static host (Netlify, Vercel, Cloudflare P
 - `js/config.js`: phone numbers, WhatsApp, enquiry e-mail, business hours, social links, optional enquiry endpoint.
 - `js/store.js`: quote list (persists across pages in localStorage).
 - `js/views/*`: one module per page (home, catalog, product, quote, showroom, about, brands, gallery, contact).
-- `js/rooms.js`: real-time Three.js showroom. Add a room by adding an entry to `ROOMS` (a `build()` function and a `hotspots` list that points at product ids).
+- `js/content.js`: display categories, Explore by Space (spaces with `soon: true` stay hidden until their photo exists) and the applications guide.
+- `js/showroom-ui.js`: photo showroom (room image + product list).
 - `assets/`: logos, photographs and product images cropped from the supplied catalogues.
 
 ## Enquiries
@@ -20,5 +21,5 @@ There is no server. By default a submitted enquiry is saved in the visitor's bro
 
 ## Data notes
 - No prices anywhere. The Legrand and Jindal price lists were deliberately excluded.
-- Model numbers, wattages, colour temperatures and features come straight from the supplied catalogues. Nothing is invented. Switches & Sockets and Steel have no catalogue data yet and show a "coming soon" state.
-- Anchor by Panasonic has no files yet, so it has no products or logo.
+- Model numbers, wattages, colour temperatures and features come straight from the supplied catalogues and the brands' official sites (lsin.panasonic.com, legrand.co.in, shop.legrand.co.in). Nothing is invented. Each Legrand item records its source page in `source`. Steel has no catalogue data yet and shows a "coming soon" state.
+- Anchor by Panasonic ranges are listed at series level: Anchor's site publishes no module codes. Legrand Arteor is partly listed (60 of 118 items); Arteor Advance and Mylinc item lists are still to be added.

@@ -42,5 +42,7 @@ export function modelLabel(p) {
   return n ? `${n} model${n > 1 ? 's' : ''}` : '';
 }
 export function related(p, n = 4) {
-  return db.products.filter(x => x.id !== p.id && x.cat === p.cat && x.sub === p.sub).slice(0, n);
+  // same range first, then same brand, then anything else in the sub-category
+  const score = x => (x.family && x.family === p.family ? 2 : 0) + (x.brand === p.brand ? 1 : 0);
+  return db.products.filter(x => x.id !== p.id && x.cat === p.cat && x.sub === p.sub).sort((a, b) => score(b) - score(a)).slice(0, n);
 }
