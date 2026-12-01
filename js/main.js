@@ -13,6 +13,7 @@ const routes = [
   [/^products(?:\/([\w-]+))?(?:\/([\w-]+))?$/, 'catalog', 'products'],
   [/^product\/([\w.-]+)$/, 'product', 'products'],
   [/^quote$/, 'quote', 'quote'],
+  [/^spaces(?:\/([\w-]+))?$/, 'spaces', 'spaces'],
   [/^showroom(?:\/([\w-]+))?$/, 'showroom', 'showroom'],
   [/^gallery$/, 'gallery', 'gallery'],
   [/^contact$/, 'contact', 'contact']

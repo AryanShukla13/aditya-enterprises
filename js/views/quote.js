@@ -32,7 +32,7 @@ export async function render(root) {
     const ls = lines(), left = root.querySelector('#q-left'); if (!left) return;
     left.innerHTML = ls.length ? `<div class="q-table"><div class="q-head"><span>Product</span><span>Brand</span><span>Model</span><span>Quantity</span><span></span></div>${ls.map(l => row(l)).join('')}</div>
         <p style="margin-top:16px;display:flex;gap:18px;flex-wrap:wrap"><a class="link-arrow" href="#/products">${icon('plus')} Add more products</a><button class="link-arrow" type="button" id="clear" style="background:none;border:0;padding:0;font:inherit;color:var(--muted);cursor:pointer">Clear list</button></p>`
-        : `<div class="empty-state" style="margin-top:0">${icon('list')}<h3>Your quote list is empty</h3><p>Browse the catalogue or the 3D showroom and add the products you are interested in.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn btn-primary" href="#/products">Browse products</a><a class="btn btn-outline" href="#/showroom">Open 3D showroom</a></div></div>`;
+        : `<div class="empty-state" style="margin-top:0">${icon('list')}<h3>Your quote list is empty</h3><p>Browse the catalogue or the showroom and add the products you are interested in.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn btn-primary" href="#/products">Browse products</a><a class="btn btn-outline" href="#/showroom">Open 3D showroom</a></div></div>`;
     root.querySelector('#q-note').textContent = `${ls.length} product${ls.length === 1 ? '' : 's'} will be included. Prices are shared in our quotation.`;
     bindTable();
   }

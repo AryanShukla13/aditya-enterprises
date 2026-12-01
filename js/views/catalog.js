@@ -1,6 +1,7 @@
 /* Catalogue: all products, a category, a sub-category, or a brand. Filters live in the URL. */
-import { catalog, query, category, brand, countBy } from '../data.js';
+import { catalog, query, category, brand, countBy, product } from '../data.js';
 import { esc, icon, setMeta, productCard, bindAdd, reveal } from '../ui.js';
+import { CATS, APPLICATIONS, catOfRoute } from '../content.js';
 
 const PAGE = 24;
 
@@ -13,11 +14,12 @@ export async function render(root, { args, params }) {
   if (catId && !cat && !brandOnly) { root.innerHTML = `<div class="wrap"><div class="empty-state"><h3>Category not found</h3><a class="btn btn-primary" href="#/products">All products</a></div></div>`; return; }
 
   const state = { sub: subId || '', brand: brandOnly ? brandOnly.id : (params.brand || ''), q: params.q || '', sort: params.sort || 'name', shown: PAGE };
-  const title = brandOnly ? brandOnly.name : cat ? cat.name : 'All Products';
-  const blurb = brandOnly ? brandOnly.blurb : cat ? cat.blurb : 'Browse the full catalogue by category and brand, then add what you need to your quote list.';
+  const xc = cat ? catOfRoute(cat.id, subId) : null;
+  const title = brandOnly ? brandOnly.name : xc ? xc.name : cat ? cat.name : 'All Products';
+  const blurb = brandOnly ? brandOnly.blurb : xc ? xc.line : cat ? cat.blurb : 'Six ranges from brands you trust. Pick a category, or search the full catalogue by name or model number.';
   setMeta(title, blurb);
   const baseList = query({ cat: cat?.id, brand: brandOnly?.id });
-  const bannerImg = (cat && cat.image) || (brandOnly && brandOnly.id === 'legrand' && 'assets/brand/legrand-family.webp') || (brandOnly && brandOnly.id === 'jindal' && 'assets/brand/jindal-hero.webp') || (brandOnly && brandOnly.id === 'panasonic' && 'assets/photos/spread.webp') || 'assets/photos/living.webp';
+  const bannerImg = (xc && xc.img + '.webp') || (!cat && !brandOnly && 'assets/categories/cat-lighting.webp') ||(brandOnly && brandOnly.id === 'legrand' && 'assets/brand/legrand-family.webp') || (brandOnly && brandOnly.id === 'jindal' && 'assets/brand/jindal-hero.webp') || (brandOnly && brandOnly.id === 'panasonic' && 'assets/photos/spread.webp') || 'assets/photos/living.webp';
   const subs = cat ? cat.subs : [];
   const subCounts = countBy(baseList, 'sub');
   const brandCounts = countBy(baseList, 'brand');
@@ -25,8 +27,16 @@ export async function render(root, { args, params }) {
   root.innerHTML = `
   <section class="banner"><img class="bg" src="${bannerImg}" alt=""><div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Home</a><span><a href="#/products">Products</a></span>${cat ? `<span>${esc(cat.name)}</span>` : ''}${brandOnly ? `<span>${esc(brandOnly.short)}</span>` : ''}</nav>
-    <h1>${esc(title)}</h1><p>${esc(blurb)}</p></div></section>
-  ${subs.length ? `<div class="subnav"><div class="wrap" id="subnav">
+    <h1>${esc(title)}</h1><p>${esc(blurb)}</p>${xc ? `<span class="banner-brand">${esc(xc.brands)}</span>` : ''}</div></section>
+  ${!cat && !brandOnly ? `<section class="section" style="padding-bottom:20px"><div class="wrap"><div class="xcat-grid compact">${CATS.map(c => `<a class="xcat" href="${c.link}"><span class="xcat-img"><img src="${c.img}-sm.webp" alt="" loading="lazy"></span><span class="xcat-body"><b>${esc(c.name)}</b><span class="xcat-brand">${esc(c.brands)}</span></span></a>`).join('')}</div>
+    <div class="apps-guide"><div><span class="eyebrow">Where it's used</span><h2 style="font-size:clamp(26px,3vw,38px)">A complete electrical, lighting and building-solutions distributor.</h2></div>
+      <dl>${APPLICATIONS.map(([p, w, href]) => `<a href="${href}"><dt>${esc(p)}</dt><dd>${esc(w)}</dd>${icon('arrow')}</a>`).join('')}</dl></div></div></section>` : ''}
+  ${xc ? `<section class="cat-intro"><div class="wrap"><span class="ci-label">What we supply</span><ul>${xc.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div></section>
+    ${xc.range && !(subId && xc.id === 'lighting') ? `<section class="section" style="padding-bottom:12px"><div class="wrap"><div class="section-head"><div><span class="eyebrow">Explore our range</span><h2 style="font-size:clamp(28px,3.4vw,42px)">Popular in ${esc(xc.short || xc.name)}</h2></div></div>
+      <div class="range-grid">${xc.range.map(([n, d, href, pid]) => { const p = product(pid); return `<a class="range" href="${href}"><span class="range-img">${p && p.images[0] ? `<img src="${esc(p.images[0])}" alt="" loading="lazy">` : ''}</span><b>${esc(n)}</b><small>${esc(d)}</small></a>`; }).join('')}</div></div></section>` : ''}
+    ${xc.uses ? `<section class="section" style="padding-bottom:12px"><div class="wrap"><div class="section-head"><div><span class="eyebrow">Where it goes</span><h2 style="font-size:clamp(28px,3.4vw,42px)">Where our conduit goes</h2></div><p>Conduit is what keeps wiring safe and serviceable for decades. Here's where contractors use it.</p></div>
+      <div class="uses-grid">${xc.uses.map(([t, list, pid], i) => `<article class="use"><span class="use-n">${String.fromCharCode(65 + i)}</span><h3>${esc(t)}</h3><ul>${list.map(x => `<li>${esc(x)}</li>`).join('')}</ul><a class="link-arrow" href="#/product/${pid}">See the product ${icon('arrow')}</a></article>`).join('')}</div></div></section>` : ''}` : ''}
+  ${subs.length ?`<div class="subnav"><div class="wrap" id="subnav">
     <a href="#/products/${cat.id}" data-sub="" class="${!state.sub ? 'on' : ''}">All <small>${baseList.length}</small></a>
     ${subs.map(s => `<a href="#/products/${cat.id}/${s[0]}" data-sub="${s[0]}" class="${state.sub === s[0] ? 'on' : ''}" ${subCounts[s[0]] ? '' : 'style="opacity:.55"'}>${esc(s[1])} <small>${subCounts[s[0]] || 0}</small></a>`).join('')}</div></div>` : ''}
   <section class="section" style="padding-top:12px"><div class="wrap">
@@ -38,6 +48,8 @@ export async function render(root, { args, params }) {
     <p class="result-count" id="count" aria-live="polite"></p>
     <div class="pgrid" id="grid"></div>
     <div class="more-row" id="more"></div>
+    <div class="cta-band" style="margin-top:56px"><div><h2>Looking for something specific?</h2><p style="margin-top:12px">Share your requirements and get a customised quotation. We stock far more than we can list here.</p></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-gold" href="#/quote">Request a quote</a><a class="btn btn-ghost-light" href="#/contact">Talk to us</a></div></div>
   </div></section>`;
 
   const grid = root.querySelector('#grid'), count = root.querySelector('#count'), more = root.querySelector('#more');

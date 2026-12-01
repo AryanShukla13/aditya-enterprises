@@ -1,30 +1,35 @@
-import { catalog } from '../data.js';
+/* Gallery: only clean, high-resolution photographs (no catalogue crops, no text). Grid uses the -sm files, the lightbox the full ones. */
 import { esc, setMeta, lightbox, reveal } from '../ui.js';
 
-const BASE = [
-  ['assets/photos/living.webp', 'Premium residential interiors', 'Living room with cove and ceiling lighting'],
-  ['assets/photos/kitchen.webp', 'Premium residential interiors', 'Modern kitchen and living space with recessed lights'],
-  ['assets/photos/pendants.webp', 'Lighting installations', 'Pendant LED bulbs at varied heights'],
-  ['assets/photos/exterior.webp', 'Architectural lighting', 'Home exterior lit at dusk'],
-  ['assets/photos/street.webp', 'Architectural lighting', 'Street and pole lighting at dusk'],
-  ['assets/photos/corridor.webp', 'Lighting installations', 'Linear batten lights along a corridor'],
-  ['assets/photos/spread.webp', 'Product displays', 'The Panasonic LED range'],
-  ['assets/brand/jindal-hero.webp', 'Product displays', 'Jindal conduit pipes, casing and fittings'],
-  ['assets/brand/legrand-hero.webp', 'Product displays', 'Legrand Dizly distribution boards'],
-  ['assets/brand/legrand-family.webp', 'Switch and socket installations', 'A Dizly board fitted on a living-room wall']
+const ITEMS = [
+  ['assets/spaces/space-living', 'Homes', 'Living room with crystal chandelier and cove lighting'],
+  ['assets/categories/cat-lighting', 'Homes', 'Double-height living room with ring chandelier and slatted TV wall'],
+  ['assets/spaces/space-bedroom', 'Homes', 'Bedroom with backlit slat wall and cylinder pendants'],
+  ['assets/spaces/space-kitchen', 'Homes', 'Modular kitchen with under-cabinet strips and dome pendants'],
+  ['assets/spaces/space-bathroom', 'Homes', 'Bathroom with backlit mirror and lit niche'],
+  ['assets/categories/cat-switches', 'Homes', 'Modular switch plates on a textured wall'],
+  ['assets/spaces/space-hotel', 'Hospitality & Commercial', 'Hotel lobby with spiral chandelier and backlit onyx wall'],
+  ['assets/spaces/space-office', 'Hospitality & Commercial', 'Open-plan office with linear and panel lights'],
+  ['assets/categories/cat-protection', 'Hospitality & Commercial', 'Distribution board with neatly dressed MCBs'],
+  ['assets/spaces/space-construction', 'Hospitality & Commercial', 'Conduit runs and a distribution board on a construction site'],
+  ['assets/spaces/space-outdoor', 'Outdoor', 'Garden with palm uplights, bollards and a lit pergola'],
+  ['assets/categories/cat-outdoor', 'Outdoor', 'Villa entrance with façade, step and street lighting'],
+  ['assets/categories/cat-steel', 'Outdoor', 'Slatted steel main gate between lit stone pillars'],
+  ['assets/categories/cat-pipes', 'Products', 'PVC conduit pipes, fittings and flexible conduit']
 ];
 
 export async function render(root) {
-  setMeta('Gallery', 'Lighting installations, interiors and product displays from Aditya Enterprises and our brand partners.');
-  const { products } = catalog();
-  const life = products.filter(p => p.lifestyle && p.brand === 'panasonic').map(p => [p.lifestyle, p.sub === 'bulbs' || p.sub === 'rope' ? 'Lighting installations' : p.sub === 'outdoor' || p.sub === 'wall' ? 'Architectural lighting' : 'Premium residential interiors', p.name + ' in use']);
-  const items = [...BASE, ...life];
-  const cats = ['All', ...new Set(items.map(i => i[1]))];
-  root.innerHTML = `<section class="banner"><img class="bg" src="assets/photos/exterior.webp" alt=""><div class="wrap"><nav class="crumbs"><a href="#/">Home</a><span>Gallery</span></nav><h1>Gallery</h1><p>Lighting in real spaces and the products behind it. Images courtesy of our brand partners' catalogues.</p></div></section>
-  <section class="section"><div class="wrap"><div class="gal-filter" id="gf" role="tablist">${cats.map((c, i) => `<button class="gf ${i ? '' : 'on'}" role="tab" type="button" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div><div class="masonry" id="mas"></div></div></section>`;
+  setMeta('Gallery', 'Lighting, switches, conduit and steel gates in beautifully finished homes, hotels, offices and gardens.');
+  const cats = ['All', ...new Set(ITEMS.map(i => i[1]))];
+  root.innerHTML = `<section class="banner"><img class="bg" src="assets/spaces/space-outdoor.webp" alt=""><div class="wrap"><nav class="crumbs"><a href="#/">Home</a><span>Gallery</span></nav><h1>Gallery</h1><p>Homes, hotels, offices and gardens finished with the products we supply.</p></div></section>
+  <section class="section"><div class="wrap"><div class="gal-filter" id="gf" role="tablist">${cats.map((c, i) => `<button class="gf ${i ? '' : 'on'}" role="tab" type="button" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div><div class="gal-grid" id="mas"></div></div></section>`;
   const mas = root.querySelector('#mas');
-  const draw = c => { const list = items.filter(i => c === 'All' || i[1] === c); mas.innerHTML = list.map(i => `<button class="g-item" type="button" data-src="${esc(i[0])}" data-cap="${esc(i[2])}"><img src="${esc(i[0])}" alt="${esc(i[2])}" loading="lazy" decoding="async"><span>${esc(i[2])}</span></button>`).join(''); };
+  const draw = c => {
+    const list = ITEMS.filter(i => c === 'All' || i[1] === c);
+    mas.innerHTML = list.map(([src, , cap], n) => `<button class="g-tile reveal ${n % 5 === 0 ? 'big' : ''}" type="button" data-src="${esc(src)}.webp" data-cap="${esc(cap)}"><img src="${esc(src)}-sm.webp" alt="${esc(cap)}" loading="lazy" decoding="async"><span>${esc(cap)}</span></button>`).join('');
+    reveal(mas);
+  };
   draw('All');
   root.querySelector('#gf').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; root.querySelectorAll('.gf').forEach(x => x.classList.toggle('on', x === b)); draw(b.dataset.c); });
-  mas.addEventListener('click', e => { const b = e.target.closest('.g-item'); if (b) lightbox(b.dataset.src, b.dataset.cap); });
+  mas.addEventListener('click', e => { const b = e.target.closest('.g-tile'); if (b) lightbox(b.dataset.src, b.dataset.cap); });
 }

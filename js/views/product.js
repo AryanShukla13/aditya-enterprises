@@ -6,7 +6,7 @@ export async function render(root, { args }) {
   if (!p) { root.innerHTML = `<div class="wrap"><div class="empty-state"><h3>Product not found</h3><a class="btn btn-primary" href="#/products">Browse products</a></div></div>`; return; }
   const b = brand(p.brand), c = category(p.cat);
   setMeta(p.name, `${p.name} by ${b?.name}. ${p.desc}`);
-  const imgs = [...p.images.map(src => ({ src, photo: false })), ...(p.lifestyle ? [{ src: p.lifestyle, photo: true }] : [])];
+  const imgs = p.images.map(src => ({ src, photo: false })); // catalogue "in use" crops carry text, so only clean product images are shown
   const specs = Object.entries(p.specs || {}).filter(([, v]) => v);
   const vars = p.variants || [];
   const hasDetail = vars.some(v => v.detail);
@@ -15,7 +15,7 @@ export async function render(root, { args }) {
   root.innerHTML = `
   <div class="wrap"><nav class="crumbs dark" aria-label="Breadcrumb" style="padding-top:26px"><a href="#/">Home</a><span><a href="#/products/${p.cat}">${esc(c?.name)}</a></span><span><a href="#/products/${p.cat}/${p.sub}">${esc(subName(p.cat, p.sub))}</a></span><span>${esc(p.name)}</span></nav>
   <div class="pd">
-    <div class="gal"><div class="gal-main" id="gal-main">${imgs[0] ? `<img src="${esc(imgs[0].src)}" alt="${esc(p.name)}">` : ''}</div>
+    <div class="gal"><div class="gal-main" id="gal-main">${imgs[0] ? `<img src="${esc(imgs[0].src)}" alt="${esc(p.name)}">` : `<span class="noimg">${icon('image')}<small>Photo coming soon</small></span>`}</div>
       ${imgs.length > 1 ? `<div class="gal-thumbs" id="thumbs">${imgs.map((im, i) => `<button type="button" class="${i ? '' : 'on'}" data-i="${i}" aria-label="Show image ${i + 1}"><img src="${esc(im.src)}" alt=""></button>`).join('')}</div>` : ''}</div>
     <div class="pd-info">
       <a class="pc-brand" href="#/brands/${p.brand}" style="text-decoration:none">${esc(b?.name)}</a>

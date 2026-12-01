@@ -43,7 +43,7 @@ export function productCard(p) {
   const img = p.images[0];
   const model = modelLabel(p);
   return `<article class="pc" data-id="${esc(p.id)}">
-    <a class="pc-img" href="#/product/${esc(p.id)}" aria-label="${esc(p.name)}">${img ? `<img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy" decoding="async" width="360" height="360">` : ''}</a>
+    <a class="pc-img" href="#/product/${esc(p.id)}" aria-label="${esc(p.name)}">${img ? `<img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy" decoding="async" width="360" height="360">` : `<span class="noimg">${icon('image')}<small>Photo coming soon</small></span>`}</a>
     <div class="pc-body">
       <span class="pc-brand">${esc(b?.short || p.brand)}</span>
       <a class="pc-name" href="#/product/${esc(p.id)}">${esc(p.name)}</a>

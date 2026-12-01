@@ -3,22 +3,26 @@ import { BUSINESS as B } from './config.js';
 import { quote } from './store.js';
 import { catalog, query, modelLabel, brand } from './data.js';
 import { $, $$, esc, icon } from './ui.js';
-
-const CAT_ICON = { lighting: 'bulb', switches: 'switch', steel: 'gate', protection: 'shield', pipes: 'pipe' };
+import { CATS, SPACES } from './content.js';
 
 export function mountChrome() {
-  const { categories, brands } = catalog();
+  const { brands } = catalog();
   const logo = `<a class="logo" href="#/" aria-label="Aditya Enterprises, home"><span class="logo-mark" aria-hidden="true">A</span><span class="logo-t"><b>Aditya Enterprises</b><span>Agra</span></span></a>`;
 
   $('#hdr').innerHTML = `<div class="wrap hdr-in">${logo}
     <nav class="nav" aria-label="Main">
-      <a href="#/" data-nav="home">Home</a><a href="#/about" data-nav="about">About Us</a>
-      <div class="dd"><button type="button" data-nav="products" aria-haspopup="true">Our Products ${icon('chev')}</button>
-        <div class="dd-panel"><div class="dd-box">
-          ${categories.map(c => `<a href="#/products/${c.id}"><span class="dd-ico">${icon(CAT_ICON[c.id])}</span><span><b>${esc(c.name)}</b><small>${esc(c.blurb)}</small></span></a>`).join('')}
+      <a href="#/" data-nav="home">Home</a>
+      <div class="dd"><button type="button" data-nav="products" aria-haspopup="true" onclick="location.hash='#/products'">Products ${icon('chev')}</button>
+        <div class="dd-panel"><div class="dd-box dd-grid">
+          ${CATS.map(c => `<a href="${c.link}"><span class="dd-thumb"><img src="${c.img}-sm.webp" alt="" loading="lazy"></span><span><b>${esc(c.name)}</b><small>${esc(c.brands)}</small></span></a>`).join('')}
+          <a class="dd-all" href="#/products">View all products ${icon('arrow')}</a>
         </div></div></div>
-      <a href="#/brands" data-nav="brands">Brands</a><a href="#/showroom" data-nav="showroom">3D Showroom</a>
-      <a href="#/gallery" data-nav="gallery">Gallery</a><a href="#/contact" data-nav="contact">Contact Us</a>
+      <div class="dd"><button type="button" data-nav="spaces" aria-haspopup="true" onclick="location.hash='#/spaces'">Explore by Space ${icon('chev')}</button>
+        <div class="dd-panel"><div class="dd-box dd-grid">
+          ${SPACES.map(s => `<a href="#/spaces/${s.id}"><span class="dd-thumb"><img src="${s.img}-sm.webp" alt="" loading="lazy"></span><span><b>${esc(s.name)}</b><small>${esc(s.tag)}</small></span></a>`).join('')}
+          <a class="dd-all" href="#/showroom">Visit the showroom ${icon('arrow')}</a>
+        </div></div></div>
+      <a href="#/brands" data-nav="brands">Brands</a><a href="#/about" data-nav="about">About Us</a><a href="#/contact" data-nav="contact">Contact Us</a>
     </nav>
     <div class="hdr-actions">
       <button class="hdr-search" type="button" data-open-search aria-label="Search products">${icon('search')}<span>Search products…</span></button><button class="icon-btn s-icon" type="button" data-open-search aria-label="Search products">${icon('search')}</button>
@@ -29,9 +33,10 @@ export function mountChrome() {
 
   $('#drawer').innerHTML = `<div class="drawer-scrim" data-close></div><div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menu">
     <div class="drawer-top">${logo}<button class="icon-btn" type="button" data-close aria-label="Close menu">${icon('close')}</button></div>
-    <nav><a href="#/">Home</a><a href="#/about">About Us</a>
-      <details><summary>Our Products ${icon('chev', 'chev')}</summary><div class="sub">${categories.map(c => `<a href="#/products/${c.id}">${esc(c.name)}</a>`).join('')}</div></details>
-      <a href="#/brands">Brands</a><a href="#/showroom">3D Showroom</a><a href="#/gallery">Gallery</a><a href="#/contact">Contact Us</a></nav>
+    <nav><a href="#/">Home</a>
+      <details><summary>Products ${icon('chev', 'chev')}</summary><div class="sub"><a href="#/products">All products</a>${CATS.map(c => `<a href="${c.link}">${esc(c.name)}</a>`).join('')}</div></details>
+      <details><summary>Explore by Space ${icon('chev', 'chev')}</summary><div class="sub"><a href="#/spaces">All spaces</a>${SPACES.map(s => `<a href="#/spaces/${s.id}">${esc(s.name)}</a>`).join('')}</div></details>
+      <a href="#/showroom">Showroom</a><a href="#/brands">Brands</a><a href="#/about">About Us</a><a href="#/contact">Contact Us</a></nav>
     <a class="btn btn-primary btn-block" href="#/quote">Request a Quote <span class="badge on" data-qcount style="position:static;transform:none;margin-left:4px;background:#fff;color:var(--maroon)">0</span></a>
     <div class="phones" style="margin-top:16px">${B.phones.slice(0, 2).map(p => `<a href="tel:${p.tel}">${icon('phone')} ${p.display}</a>`).join('')}</div></div>`;
 
@@ -41,8 +46,9 @@ export function mountChrome() {
     <div><div class="logo" style="color:#fff"><span class="logo-mark" aria-hidden="true">A</span><span class="logo-t"><b>Aditya Enterprises</b><span>Agra</span></span></div>
       <p>Authorised distributor of electrical, lighting and steel solutions from trusted brands, serving customers from Belanganj, Agra.</p>
       <div class="socials">${[['facebook', 'Facebook'], ['insta', 'Instagram'], ['youtube', 'YouTube']].map(([k, n]) => `<a href="${B.social[k === 'insta' ? 'instagram' : k] || '#/contact'}" aria-label="${n}" ${B.social[k === 'insta' ? 'instagram' : k] ? 'target="_blank" rel="noopener"' : ''}>${icon(k)}</a>`).join('')}</div></div>
-    <div><h4>Products</h4><ul>${categories.map(c => `<li><a href="#/products/${c.id}">${esc(c.name)}</a></li>`).join('')}</ul></div>
-    <div><h4>Brands</h4><ul>${brands.map(b => `<li><a href="#/brands/${b.id}">${esc(b.name)}</a></li>`).join('')}<li><a href="#/showroom">3D Showroom</a></li><li><a href="#/gallery">Gallery</a></li></ul></div>
+    <div><h4>Products</h4><ul>${CATS.map(c => `<li><a href="${c.link}">${esc(c.name)}</a></li>`).join('')}</ul></div>
+    <div><h4>Explore by Space</h4><ul>${SPACES.map(s => `<li><a href="#/spaces/${s.id}">${esc(s.name)}</a></li>`).join('')}</ul></div>
+    <div><h4>Brands & More</h4><ul>${brands.map(b => `<li><a href="#/brands/${b.id}">${esc(b.name)}</a></li>`).join('')}<li><a href="#/showroom">Showroom</a></li><li><a href="#/gallery">Gallery</a></li><li><a href="#/about">About Us</a></li></ul></div>
     <div><h4>Contact</h4><ul><li>${esc(B.address)}</li>${B.phones.map(p => `<li><a href="tel:${p.tel}">${p.display}</a></li>`).join('')}<li><a href="mailto:${B.email}">${esc(B.email)}</a></li></ul></div></div>
     <div class="copy"><span>© ${new Date().getFullYear()} Aditya Enterprises. All brand names and logos belong to their respective owners.</span><span>Prices on request. Please request a quote.</span></div></div>`;
 
