@@ -872,3 +872,8 @@ body{background:var(--g-light)}
 .g-tile{min-height:220px}
 @media(min-width:960px){.g-tile.big{aspect-ratio:auto;min-height:440px}}
 @media(max-width:959px){.g-tile.big{aspect-ratio:16/10;min-height:0}}
+
+/* Floating WhatsApp button */
+.wa-fab{position:fixed;z-index:95;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25D366;box-shadow:0 10px 28px -6px rgba(0,0,0,.45);transition:transform .2s}
+.wa-fab:hover{transform:scale(1.07)}
+@media (max-width:900px){.wa-fab{width:52px;height:52px;bottom:calc(84px + env(safe-area-inset-bottom))}}
