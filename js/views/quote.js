@@ -20,7 +20,7 @@ export async function render(root) {
           ${f('name', 'Full name', 'text', true, 'name')}${f('company', 'Company (optional)', 'text', false, 'organization')}
           ${f('email', 'Email address', 'email', true, 'email')}${f('phone', 'Phone number', 'tel', true, 'tel')}
           ${f('city', 'City', 'text', true, 'address-level2')}
-          <div class="f full" data-f="req"><label for="req">Product requirements</label><textarea id="req" name="req" placeholder="Quantities, sizes, project type, timeline…"></textarea></div>
+          <div class="f full" data-f="req"><label for="req">Your requirements (optional)</label><textarea id="req" name="req" placeholder="Tell us what you need: products, quantities, project type, timeline…"></textarea></div>
           <div class="f full" data-f="msg"><label for="msg">Additional message</label><textarea id="msg" name="msg" style="min-height:80px"></textarea></div>
         </div>
         <button class="btn btn-primary btn-block" type="submit" style="margin-top:20px">Send enquiry ${icon('arrow')}</button>
@@ -71,7 +71,6 @@ export async function render(root) {
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email.trim())) bad('email', 'Please enter a valid email address.');
       if (!/^\+?\d{10,13}$/.test(d.phone.replace(/[\s-]/g, ''))) bad('phone', 'Please enter a valid phone number.');
       if (!d.city.trim()) bad('city', 'Please enter your city.');
-      if (!lines().length && !d.req.trim()) { toast('Add a product to your list or describe your requirements.'); ok = false; }
       if (!ok) { form.querySelector('.err input')?.focus(); return; }
       const btn = form.querySelector('button[type=submit]'); btn.disabled = true;
       await submit(d);
@@ -93,7 +92,7 @@ export async function render(root) {
 
   function toText(e) {
     const c = e.customer;
-    return [`Quote enquiry ${e.ref}`, '', `Name: ${c.name}`, c.company ? `Company: ${c.company}` : null, `Email: ${c.email}`, `Phone: ${c.phone}`, `City: ${c.city}`, '', 'Products:',
+    return [`Quote enquiry ${e.ref}`, '', `Name: ${c.name}`, c.company ? `Company: ${c.company}` : null, `Email: ${c.email}`, `Phone: ${c.phone}`, `City: ${c.city}`, '', e.items.length ? 'Products:' : null,
       ...e.items.map((i, n) => `${n + 1}. ${i.product} (${i.brand})${i.model ? ' - Model ' + i.model : ''}${i.variant ? ' [' + i.variant + ']' : ''} x ${i.quantity}`),
       e.requirements ? `\nRequirements: ${e.requirements}` : null, e.message ? `\nMessage: ${e.message}` : null].filter(x => x !== null).join('\n');
   }
@@ -102,7 +101,7 @@ export async function render(root) {
     root.innerHTML = `<div class="wrap"><div class="confirm fade"><div class="tick">${icon('check')}</div><h2>Thank you, ${esc(e.customer.name.split(' ')[0])}.</h2>
       <p class="lead" style="margin:12px auto 0;text-align:center">${sent ? 'Your enquiry has been sent to Aditya Enterprises. We will get back to you shortly.' : 'Your enquiry is saved and your email app has been opened with the full list. Press Send there to deliver it to us. You can also send it by WhatsApp below.'}</p>
       <span class="ref">Reference ${esc(e.ref)}</span>
-      <div class="sum">${e.items.slice(0, 8).map(i => `<div><span>${esc(i.product)}${i.model ? ' · ' + esc(i.model) : ''}</span><b>× ${i.quantity}</b></div>`).join('')}${e.items.length > 8 ? `<div><span>+ ${e.items.length - 8} more</span><b></b></div>` : ''}${!e.items.length ? '<div><span>Requirements only</span><b></b></div>' : ''}</div>
+      <div class="sum">${e.items.slice(0, 8).map(i => `<div><span>${esc(i.product)}${i.model ? ' · ' + esc(i.model) : ''}</span><b>× ${i.quantity}</b></div>`).join('')}${e.items.length > 8 ? `<div><span>+ ${e.items.length - 8} more</span><b></b></div>` : ''}${!e.items.length ? '<div><span>General enquiry</span><b></b></div>' : ''}</div>
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/${B.whatsapp}?text=${encodeURIComponent(text)}">${icon('chat')} Send on WhatsApp</a><button class="btn btn-outline" type="button" id="copy">${icon('copy')} Copy enquiry</button><a class="btn btn-outline" href="#/products">Continue browsing</a></div></div></div>`;
     root.querySelector('#copy').onclick = async () => { try { await navigator.clipboard.writeText(text); toast('Enquiry copied'); } catch { toast('Copy not available'); } };
     window.scrollTo({ top: 0 });
