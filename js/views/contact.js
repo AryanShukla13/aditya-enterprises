@@ -34,10 +34,11 @@ export async function render(root) {
     if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) bad('email'); if (!d.message.trim()) bad('message');
     if (!ok) return;
     const text = `Message from ${d.name} (${d.phone}${d.email ? ', ' + d.email : ''}):\n\n${d.message}`;
-    enquiries.save({ ref: 'MSG-' + Date.now().toString(36).toUpperCase(), createdAt: new Date().toISOString(), customer: { name: d.name, phone: d.phone, email: d.email }, message: d.message, items: [] });
+    const enq = { ref: 'MSG-' + Date.now().toString(36).toUpperCase(), createdAt: new Date().toISOString(), customer: { name: d.name, phone: d.phone, email: d.email || "" }, message: d.message, items: [] };
+    enquiries.save(enq);
     let sent = false;
-    if (B.enquiryEndpoint) { try { sent = (await fetch(B.enquiryEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...d, text, to: B.email }) })).ok; } catch { /* fall through */ } }
+    if (B.enquiryEndpoint) { try { const body = JSON.stringify({ ...enq, text, to: B.email }); if (/script.google.com/.test(B.enquiryEndpoint)) { await fetch(B.enquiryEndpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body }); sent = true; } else { sent = (await fetch(B.enquiryEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body })).ok; } } catch { /* fall through */ } }
     if (!sent) location.href = `mailto:${B.email}?subject=${encodeURIComponent('Website enquiry from ' + d.name)}&body=${encodeURIComponent(text)}`;
-    form.reset(); toast(sent ? 'Message sent. Thank you!' : 'Your email app has opened. Press Send to deliver your message.');
+    form.reset(); toast(sent ? 'Message sent. Thank you!' : 'We could not send it. Your email app has opened: press Send to deliver it.');
   });
 }
