@@ -15,6 +15,6 @@ export const BUSINESS = {
   /* Optional: paste a form-handler URL (Formspree, Netlify Forms, your own API, EmailJS REST...).
      When set, enquiries are POSTed there as JSON and sent without opening the visitor's mail app.
      When empty, the enquiry is saved in this browser and opened as a pre-filled email. */
-  enquiryEndpoint: 'https://script.google.com/macros/s/AKfycbzpZGuGPkkS8pjc_wja9KZFRaGN3hqZjJDrSabT1rNgVHOK_X3_7YQzG1JWtSY0i0uX/exec',
+  enquiryEndpoint: '',
   social: { facebook: '', instagram: '', youtube: '' }
 };

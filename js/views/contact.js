@@ -36,9 +36,10 @@ export async function render(root) {
     const text = `Message from ${d.name} (${d.phone}${d.email ? ', ' + d.email : ''}):\n\n${d.message}`;
     const enq = { ref: 'MSG-' + Date.now().toString(36).toUpperCase(), createdAt: new Date().toISOString(), customer: { name: d.name, phone: d.phone, email: d.email || "" }, message: d.message, items: [] };
     enquiries.save(enq);
-    let sent = false;
-    if (B.enquiryEndpoint) { try { const body = JSON.stringify({ ...enq, text, to: B.email }); if (/script.google.com/.test(B.enquiryEndpoint)) { await fetch(B.enquiryEndpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body }); sent = true; } else { sent = (await fetch(B.enquiryEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body })).ok; } } catch { /* fall through */ } }
-    if (!sent) location.href = `mailto:${B.email}?subject=${encodeURIComponent('Website enquiry from ' + d.name)}&body=${encodeURIComponent(text)}`;
-    form.reset(); toast(sent ? 'Message sent. Thank you!' : 'We could not send it. Your email app has opened: press Send to deliver it.');
+    const wl = `https://wa.me/${B.whatsapp}?text=${encodeURIComponent(text)}`;
+    const win = window.open(wl, "_blank");
+    form.reset();
+    form.querySelector(".wa-done")?.remove();
+    form.insertAdjacentHTML("beforeend", `<p class="wa-done note" style="margin-top:14px">${win ? "WhatsApp is open. Tap Send there to deliver your message." : "Tap the button to send your message on WhatsApp."} <a class="btn btn-primary btn-sm" target="_blank" rel="noopener" href="${wl}">${icon("chat")} Open WhatsApp</a></p>`);
   });
 }

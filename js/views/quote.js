@@ -83,9 +83,9 @@ export async function render(root) {
       items: ls.map(l => ({ productId: l.p.id, product: l.p.name, brand: brand(l.p.brand)?.name, model: l.v ? l.v.model : (l.p.model || ''), variant: l.v ? l.v.label : '', quantity: l.qty })) };
     const text = toText(enq);
     enquiries.save(enq);
-    let sent = false;
-    if (B.enquiryEndpoint) { try { const gs = /script.google.com/.test(B.enquiryEndpoint), body = JSON.stringify({ ...enq, text, to: B.email }); if (gs) { await fetch(B.enquiryEndpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body }); sent = true; } else { const r = await fetch(B.enquiryEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body }); sent = r.ok; } } catch { sent = false; } }
-    if (!sent) { const body = text.length > 1700 ? text.slice(0, 1700) + '\n…(list continues; full enquiry reference ' + ref + ')' : text; location.href = `mailto:${B.email}?subject=${encodeURIComponent('Quote enquiry ' + ref)}&body=${encodeURIComponent(body)}`; }
+    const wa = `https://wa.me/${B.whatsapp}?text=${encodeURIComponent(text)}`;
+    window.open(wa, "_blank");
+    const sent = false;
     quote.clear();
     confirmView(enq, text, sent);
   }
@@ -99,7 +99,7 @@ export async function render(root) {
 
   function confirmView(e, text, sent) {
     root.innerHTML = `<div class="wrap"><div class="confirm fade"><div class="tick">${icon('check')}</div><h2>Thank you, ${esc(e.customer.name.split(' ')[0])}.</h2>
-      <p class="lead" style="margin:12px auto 0;text-align:center">${sent ? 'Your enquiry has been sent to Aditya Enterprises. We will get back to you shortly.' : 'Your enquiry is saved and your email app has been opened with the full list. Press Send there to deliver it to us. You can also send it by WhatsApp below.'}</p>
+      <p class="lead" style="margin:12px auto 0;text-align:center">Your enquiry is ready in WhatsApp. Tap Send there to deliver it to Aditya Enterprises. If WhatsApp did not open, use the green button below.</p>
       <span class="ref">Reference ${esc(e.ref)}</span>
       <div class="sum">${e.items.slice(0, 8).map(i => `<div><span>${esc(i.product)}${i.model ? ' · ' + esc(i.model) : ''}</span><b>× ${i.quantity}</b></div>`).join('')}${e.items.length > 8 ? `<div><span>+ ${e.items.length - 8} more</span><b></b></div>` : ''}${!e.items.length ? '<div><span>General enquiry</span><b></b></div>' : ''}</div>
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/${B.whatsapp}?text=${encodeURIComponent(text)}">${icon('chat')} Send on WhatsApp</a><button class="btn btn-outline" type="button" id="copy">${icon('copy')} Copy enquiry</button><a class="btn btn-outline" href="#/products">Continue browsing</a></div></div></div>`;
