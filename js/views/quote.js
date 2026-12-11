@@ -85,7 +85,7 @@ export async function render(root) {
     const text = toText(enq);
     enquiries.save(enq);
     let sent = false;
-    if (B.enquiryEndpoint) { try { const r = await fetch(B.enquiryEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...enq, text, to: B.email }) }); sent = r.ok; } catch { sent = false; } }
+    if (B.enquiryEndpoint) { try { const gs = /script.google.com/.test(B.enquiryEndpoint), body = JSON.stringify({ ...enq, text, to: B.email }); if (gs) { await fetch(B.enquiryEndpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body }); sent = true; } else { const r = await fetch(B.enquiryEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body }); sent = r.ok; } } catch { sent = false; } }
     if (!sent) { const body = text.length > 1700 ? text.slice(0, 1700) + '\n…(list continues; full enquiry reference ' + ref + ')' : text; location.href = `mailto:${B.email}?subject=${encodeURIComponent('Quote enquiry ' + ref)}&body=${encodeURIComponent(body)}`; }
     quote.clear();
     confirmView(enq, text, sent);

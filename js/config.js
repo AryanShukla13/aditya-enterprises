@@ -9,7 +9,7 @@ export const BUSINESS = {
     { display: '87551 24900', tel: '+918755124900' },
     { display: '63962 30489', tel: '+916396230489' }
   ],
-  whatsapp: '918755124900',
+  whatsapp: '916396230489',
   /* Enquiries are addressed to this inbox. */
   email: 'adityabansal2910@gmail.com',
   /* Optional: paste a form-handler URL (Formspree, Netlify Forms, your own API, EmailJS REST...).
