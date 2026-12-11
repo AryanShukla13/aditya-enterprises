@@ -11,3 +11,9 @@ function doPost(e) {
   MailApp.sendEmail({ to: "adityabansal2910@gmail.com", subject: "New quote enquiry " + d.ref + " from " + (c.name || ""), body: d.text || JSON.stringify(d, null, 2) });
   return ContentService.createTextOutput('ok');
 }
+
+/* Run this once from the editor (select "authorize" in the function menu, click Run) to grant permissions. */
+function authorize() {
+  SpreadsheetApp.getActiveSpreadsheet().getName();
+  MailApp.sendEmail("adityabansal2910@gmail.com", "Aditya Enterprises: lead alerts are on", "This test email confirms the script can send you enquiry alerts.");
+}
