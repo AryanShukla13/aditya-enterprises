@@ -7,7 +7,7 @@ import { CATS, SPACES } from './content.js';
 
 export function mountChrome() {
   const { brands } = catalog();
-  const logo = `<a class="logo" href="#/" aria-label="Aditya Enterprises, home"><span class="logo-mark" aria-hidden="true">A</span><span class="logo-t"><b>Aditya Enterprises</b><span>Agra</span></span></a>`;
+  const logo = `<a class="logo" href="#/" aria-label="Aditya Enterprises, home"><span class="logo-mark" aria-hidden="true"><img src="assets/brand/logo-ae.png" alt=""></span><span class="logo-t"><b>Aditya Enterprises</b><span>Agra</span></span></a>`;
 
   $('#hdr').innerHTML = `<div class="wrap hdr-in">${logo}
     <nav class="nav" aria-label="Main">
@@ -43,8 +43,8 @@ export function mountChrome() {
   $('#search-ov').innerHTML = `<div class="search-box"><div class="search-row">${icon('search')}<input id="q" type="search" placeholder="Search products, brands or model numbers" autocomplete="off" aria-label="Search products"><button class="icon-btn" type="button" data-close aria-label="Close search">${icon('close')}</button></div><div class="search-res" id="q-res"></div></div>`;
 
   $('#ftr').innerHTML = `<div class="wrap"><div class="ftr-grid">
-    <div><div class="logo" style="color:#fff"><span class="logo-mark" aria-hidden="true">A</span><span class="logo-t"><b>Aditya Enterprises</b><span>Agra</span></span></div>
-      <p>Authorised distributor of electrical, lighting and steel solutions from trusted brands, serving customers from Belanganj, Agra.</p>
+    <div><div class="logo" style="color:#fff"><span class="logo-mark" aria-hidden="true"><img src="assets/brand/logo-ae.png" alt=""></span><span class="logo-t"><b>Aditya Enterprises</b><span>Agra</span></span></div>
+      <p>Authorised distributor of lighting, switches, circuit protection and conduit from trusted brands, serving customers from Belanganj, Agra.</p>
       <div class="socials">${[['facebook', 'Facebook'], ['insta', 'Instagram'], ['youtube', 'YouTube']].map(([k, n]) => `<a href="${B.social[k === 'insta' ? 'instagram' : k] || '#/contact'}" aria-label="${n}" ${B.social[k === 'insta' ? 'instagram' : k] ? 'target="_blank" rel="noopener"' : ''}>${icon(k)}</a>`).join('')}</div></div>
     <div><h4>Products</h4><ul>${CATS.map(c => `<li><a href="${c.link}">${esc(c.name)}</a></li>`).join('')}</ul></div>
     <div><h4>Explore by Space</h4><ul>${SPACES.map(s => `<li><a href="#/spaces/${s.id}">${esc(s.name)}</a></li>`).join('')}</ul></div>

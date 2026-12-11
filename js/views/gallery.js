@@ -15,7 +15,13 @@ const ITEMS = [
   ['assets/spaces/space-outdoor', 'Outdoor', 'Garden with palm uplights, bollards and a lit pergola'],
   ['assets/categories/cat-outdoor', 'Outdoor', 'Villa entrance with façade, step and street lighting'],
   ['assets/categories/cat-steel', 'Outdoor', 'Slatted steel main gate between lit stone pillars'],
-  ['assets/categories/cat-pipes', 'Products', 'PVC conduit pipes, fittings and flexible conduit']
+  ['assets/categories/cat-pipes', 'Products', 'PVC conduit pipes, fittings and flexible conduit'],
+  ['assets/gallery/legrand-living-room', 'Switches & Sockets', 'Legrand switches in a modern living room (image: Legrand)'],
+  ['assets/gallery/roma-collection', 'Switches & Sockets', 'Anchor Roma in a range of colours (image: Anchor by Panasonic)'],
+  ['assets/gallery/myrius', 'Switches & Sockets', 'Legrand Myrius with a brushed metal plate (image: Legrand)'],
+  ['assets/gallery/arteor', 'Switches & Sockets', 'Legrand Arteor switch and socket (image: Legrand)'],
+  ['assets/gallery/lyncus', 'Switches & Sockets', 'Legrand Lyncus switch (image: Legrand)'],
+  ['assets/gallery/allzy-collection', 'Switches & Sockets', 'Legrand Allzy range of finishes (image: Legrand)']
 ];
 
 export async function render(root) {
@@ -26,8 +32,8 @@ export async function render(root) {
   const mas = root.querySelector('#mas');
   const draw = c => {
     const list = ITEMS.filter(i => c === 'All' || i[1] === c);
-    mas.innerHTML = list.map(([src, , cap], n) => `<button class="g-tile reveal ${n % 5 === 0 ? 'big' : ''}" type="button" data-src="${esc(src)}.webp" data-cap="${esc(cap)}"><img src="${esc(src)}-sm.webp" alt="${esc(cap)}" loading="lazy" decoding="async"><span>${esc(cap)}</span></button>`).join('');
-    reveal(mas);
+    mas.innerHTML = list.map(([src, , cap], n) => `<button class="g-tile ${n % 5 === 0 ? 'big' : ''}" type="button" data-src="${esc(src)}.webp" data-cap="${esc(cap)}"><img src="${esc(src)}-sm.webp" alt="${esc(cap)}" loading="lazy" decoding="async"><span>${esc(cap)}</span></button>`).join('');
+
   };
   draw('All');
   root.querySelector('#gf').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; root.querySelectorAll('.gf').forEach(x => x.classList.toggle('on', x === b)); draw(b.dataset.c); });

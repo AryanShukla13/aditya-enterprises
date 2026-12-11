@@ -850,3 +850,25 @@ body{background:var(--g-light)}
 .slide::after{background:linear-gradient(90deg,rgba(13,19,32,.85) 0%,rgba(23,17,12,.5) 45%,rgba(23,17,12,.05) 100%),linear-gradient(0deg,rgba(13,19,32,.6),transparent 40%)!important}
 .brand-logo-name{font-size:clamp(22px,2.4vw,30px);text-align:center;padding:0 12px}
 .bs-logos{justify-content:center;gap:clamp(16px,3vw,48px)}.showcase .room-tabs .rt.on,.sr-page .room-tabs .rt.on{background:var(--g-brass);color:#1a130d;border-color:transparent}
+
+/* brand strip: every logo fits its tile, whatever its shape */
+.bs-logo{display:flex;align-items:center;justify-content:center}
+.bs-logo img{width:auto;height:auto;max-width:100%;max-height:52px;object-fit:contain}
+
+/* longer product lists: scroll inside the showroom panel */
+.sw-list ul{overflow-y:auto;max-height:420px;padding-right:6px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+@media(min-width:960px){.sw-list{max-height:560px}.sw-list ul{flex:1;min-height:0;max-height:none}}
+
+/* brands page: logos fit their tile whatever their shape */
+.brand-logo{display:flex;align-items:center;justify-content:center;height:130px;padding:14px 18px}
+.brand-logo img{width:auto;height:auto;max-width:100%;max-height:100px;object-fit:contain}
+
+/* company mark (AE logo) */
+.logo-mark{width:56px;height:56px;padding:4px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px var(--cream-line),0 6px 16px -8px rgba(23,17,12,.5)}
+.logo-mark img{width:100%;height:100%;object-fit:contain}
+.ftr .logo-mark{box-shadow:0 0 0 1px rgba(201,162,94,.5)}
+
+/* gallery: a lone or featured tile must never collapse */
+.g-tile{min-height:220px}
+@media(min-width:960px){.g-tile.big{aspect-ratio:auto;min-height:440px}}
+@media(max-width:959px){.g-tile.big{aspect-ratio:16/10;min-height:0}}

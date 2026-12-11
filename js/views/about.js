@@ -1,7 +1,7 @@
 import { icon, setMeta, reveal } from '../ui.js';
 
 export async function render(root) {
-  setMeta('About Us', 'Aditya Enterprises provides electrical, lighting and steel solutions through trusted brands from Belanganj, Agra.');
+  setMeta('About Us', 'Aditya Enterprises is an authorised distributor of Panasonic Lighting, Anchor by Panasonic, Legrand and Jindal Poly Tubes in Belanganj, Agra.');
   const pillars = [
     ['handshake', 'Authorised distribution partnerships', 'We work with established brands including Panasonic, Legrand and Jindal Poly Tubes.'],
     ['shield', 'Quality products', 'Genuine products, listed with their model numbers so you can specify exactly what you need.'],
@@ -10,10 +10,10 @@ export async function render(root) {
     ['layers', 'Wide product selection', 'Lighting, electrical protection, pipes and more, from one place.'],
     ['handshake', 'Long-term relationships', 'We aim to be the supplier you return to for every project.']];
   root.innerHTML = `
-  <section class="banner"><img class="bg" src="assets/photos/living.webp" alt=""><div class="wrap"><nav class="crumbs"><a href="#/">Home</a><span>About Us</span></nav><h1>About Aditya Enterprises</h1><p>Electrical, lighting and steel solutions through trusted brands, from Belanganj, Agra.</p></div></section>
-  <section class="section"><div class="wrap about-split"><div class="about-img reveal"><img src="assets/photos/kitchen.webp" alt="A bright modern interior with recessed ceiling lighting" loading="lazy"></div>
+  <section class="banner"><img class="bg" src="assets/categories/cat-lighting.webp" alt=""><div class="wrap"><nav class="crumbs"><a href="#/">Home</a><span>About Us</span></nav><h1>About Aditya Enterprises</h1><p>Authorised distributors of lighting, switches, protection and conduit, serving Agra from Belanganj.</p></div></section>
+  <section class="section"><div class="wrap about-split"><div class="about-img reveal"><img src="assets/spaces/space-living.webp" alt="A warmly lit living room with a crystal chandelier, cove lighting and a modular switch plate" loading="lazy"></div>
     <div class="reveal"><span class="eyebrow">Who we are</span><h2>Solutions for the spaces people live and work in.</h2>
-      <p class="lead" style="margin-top:18px">Aditya Enterprises is a distributor of electrical, lighting and steel solutions based in Belanganj, Agra. We bring together authorised brands and a wide selection of products, so every customer can find the right solution in one place.</p>
+      <p class="lead" style="margin-top:18px">Aditya Enterprises is an authorised distributor of Panasonic Lighting, Anchor by Panasonic, Legrand and Jindal Poly Tubes, based at 6/270 Tikonia Belanganj Road, Agra. We supply LED lighting, modular switches and sockets, distribution boards and circuit protection, and PVC conduit, so homeowners, architects and contractors can find the right products in one place.</p>
       <p class="lead" style="margin-top:14px">Our website is designed to make that easier: explore the range, see products in real spaces and send us one consolidated enquiry.</p>
       <p style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-primary" href="#/products">Explore products</a><a class="btn btn-outline" href="#/contact">Contact us</a></p></div></div></section>
   <section class="section" style="padding-top:0"><div class="wrap"><div class="section-head reveal"><div><span class="eyebrow">What we stand for</span><h2>Why customers choose us</h2></div></div>

@@ -13,11 +13,10 @@ export async function render(root) {
       <p style="margin:20px 0 10px;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)">Call us</p>
       <div class="phones">${B.phones.map(p => `<a href="tel:${p.tel}">${icon('phone')} ${p.display}</a>`).join('')}</div>
       <p style="margin-top:16px"><a class="btn btn-primary btn-block" target="_blank" rel="noopener" href="${wa}">${icon('chat')} Chat on WhatsApp</a></p>
-      <h4 style="font:700 24px var(--serif);margin-top:30px">Business hours</h4>
-      <table class="hours"><tbody>${B.hours.map(h => `<tr><td>${esc(h[0])}</td><td>${esc(h[1])}</td></tr>`).join('')}</tbody></table></div>
+    </div>
     <div style="display:grid;gap:22px">
-      <div class="map-ph"><div><div class="pin" aria-hidden="true"></div><h4 style="font:700 26px var(--serif);color:var(--navy)">Belanganj, Agra</h4><p style="color:var(--muted);margin:8px 0 18px">Map to be embedded once the exact shop location is confirmed.</p>
-        <a class="btn btn-navy btn-sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Belanganj, Agra, Uttar Pradesh')}">Open in Google Maps</a></div></div>
+      <div class="map-ph"><div><div class="pin" aria-hidden="true"></div><h4 style="font:700 26px var(--serif);color:var(--navy)">Aditya Enterprises</h4><p style="color:var(--muted);margin:8px 0 18px">${esc(B.address)}</p>
+        <a class="btn btn-navy btn-sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Aditya Enterprises, ' + B.address)}">Open in Google Maps</a></div></div>
       <form class="form-card" id="cf" novalidate><h3>Send us a message</h3>
         <div class="fgrid two">
           <div class="f" data-f="name"><label for="n">Name <em>*</em></label><input id="n" name="name" autocomplete="name" required><div class="msg">Please enter your name.</div></div>

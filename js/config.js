@@ -2,7 +2,7 @@
 export const BUSINESS = {
   name: 'Aditya Enterprises',
   tagline: 'Electrical, Lighting & Steel Solutions',
-  address: 'Belanganj, Agra, Uttar Pradesh, India',
+  address: '6/270 Tikonia Belanganj Road, Agra, Uttar Pradesh 282004',
   phones: [
     { display: '98370 20700', tel: '+919837020700' },
     { display: '94127 50700', tel: '+919412750700' },
@@ -16,6 +16,5 @@ export const BUSINESS = {
      When set, enquiries are POSTed there as JSON and sent without opening the visitor's mail app.
      When empty, the enquiry is saved in this browser and opened as a pre-filled email. */
   enquiryEndpoint: '',
-  hours: [['Monday to Saturday', 'To be confirmed'], ['Sunday', 'To be confirmed']],
   social: { facebook: '', instagram: '', youtube: '' }
 };
