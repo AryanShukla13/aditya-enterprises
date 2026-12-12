@@ -892,3 +892,4 @@ a,button{-webkit-tap-highlight-color:transparent}
 .trust-stats>div{padding:34px 20px;text-align:center;background:rgba(255,255,255,.04)}
 .trust-stats b{display:block;font:600 clamp(40px,7vw,64px)/1 var(--serif);background:linear-gradient(135deg,#F1D79A,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
 .trust-stats span{display:block;margin-top:10px;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.78)}
+.trust-stats b{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}

@@ -17,7 +17,6 @@ const ITEMS = [
   ['assets/categories/cat-steel', 'Outdoor', 'Slatted steel main gate between lit stone pillars'],
   ['assets/categories/cat-pipes', 'Products', 'PVC conduit pipes, fittings and flexible conduit'],
   ['assets/gallery/legrand-living-room', 'Switches & Sockets', 'Legrand switches in a modern living room (image: Legrand)'],
-  ['assets/gallery/roma-collection', 'Switches & Sockets', 'Anchor Roma in a range of colours (image: Anchor by Panasonic)'],
   ['assets/gallery/myrius', 'Switches & Sockets', 'Legrand Myrius with a brushed metal plate (image: Legrand)'],
   ['assets/gallery/arteor', 'Switches & Sockets', 'Legrand Arteor switch and socket (image: Legrand)'],
   ['assets/gallery/lyncus', 'Switches & Sockets', 'Legrand Lyncus switch (image: Legrand)'],
