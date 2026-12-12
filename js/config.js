@@ -2,7 +2,7 @@
 export const BUSINESS = {
   name: 'Aditya Enterprises',
   tagline: 'Electrical, Lighting & Steel Solutions',
-  address: '6/270 Tikonia Belanganj Road, Agra, Uttar Pradesh 282004',
+  address: '6/270, Pathwari, Belanganj, Civil Lines, Agra, Uttar Pradesh 282003',
   phones: [
     { display: '98370 20700', tel: '+919837020700' },
     { display: '94127 50700', tel: '+919412750700' },
