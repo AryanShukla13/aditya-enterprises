@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aryanshukla13.github.io/aditya-enterprises/sitemap.xml

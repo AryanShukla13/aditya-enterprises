@@ -1,4 +1,4 @@
-import { quote, enquiries } from '../store.js';
+import { quote, enquiries, track } from '../store.js';
 import { product, brand } from '../data.js';
 import { BUSINESS as B } from '../config.js';
 import { esc, icon, setMeta, toast } from '../ui.js';
@@ -19,11 +19,12 @@ export async function render(root) {
         <div class="fgrid two">
           ${f('name', 'Full name', 'text', true, 'name')}${f('company', 'Company (optional)', 'text', false, 'organization')}
           ${f('email', 'Email address', 'email', true, 'email')}${f('phone', 'Phone number', 'tel', true, 'tel')}
-          ${f('city', 'City', 'text', true, 'address-level2')}
+          ${f("city", "Delivery location (city / area)", "text", true, "address-level2")}
+          <div class="f" data-f="ptype"><label for="ptype">Project type</label><select id="ptype" name="ptype" class="select"><option value="">Select</option><option>Residential</option><option>Commercial building</option><option>Office</option><option>Retail store / showroom</option><option>Electrical infrastructure</option><option>Conduit / wiring installation</option><option>Other</option></select></div>
           <div class="f full" data-f="req"><label for="req">Your requirements (optional)</label><textarea id="req" name="req" placeholder="Tell us what you need: products, quantities, project type, timeline…"></textarea></div>
           <div class="f full" data-f="msg"><label for="msg">Additional message</label><textarea id="msg" name="msg" style="min-height:80px"></textarea></div>
         </div>
-        <button class="btn btn-primary btn-block" type="submit" style="margin-top:20px">Send enquiry ${icon('arrow')}</button>
+        <p class="note" style="margin-top:14px">Photos, drawings or BOQs can be attached in WhatsApp after it opens.</p><div class="send-row"><button class="btn btn-primary" type="submit" data-via="wa">${icon("chat")} Send via WhatsApp</button><button class="btn btn-outline" type="submit" data-via="mail">${icon("mail")} Send by email</button></div>
         <p class="note" style="margin-top:12px" id="q-note"></p></form></aside></div>`;
     bindForm();
   }
@@ -72,19 +73,21 @@ export async function render(root) {
       if (!/^\+?\d{10,13}$/.test(d.phone.replace(/[\s-]/g, ''))) bad('phone', 'Please enter a valid phone number.');
       if (!d.city.trim()) bad('city', 'Please enter your city.');
       if (!ok) { form.querySelector('.err input')?.focus(); return; }
-      const btn = form.querySelector('button[type=submit]'); btn.disabled = true;
+      const via = e.submitter?.dataset.via || "wa"; d.via = via;
+      form.querySelectorAll("button[type=submit]").forEach(b => { b.disabled = true; });
       await submit(d);
     });
   }
 
   async function submit(d) {
     const ls = lines(), ref = 'AE-' + new Date().toISOString().slice(2, 10).replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
-    const enq = { ref, createdAt: new Date().toISOString(), customer: { name: d.name.trim(), company: d.company.trim(), email: d.email.trim(), phone: d.phone.trim(), city: d.city.trim() }, requirements: d.req.trim(), message: d.msg.trim(),
+    const enq = { ref, createdAt: new Date().toISOString(), customer: { name: d.name.trim(), company: d.company.trim(), email: d.email.trim(), phone: d.phone.trim(), city: d.city.trim(), projectType: d.ptype || "" }, requirements: d.req.trim(), message: d.msg.trim(),
       items: ls.map(l => ({ productId: l.p.id, product: l.p.name, brand: brand(l.p.brand)?.name, model: l.v ? l.v.model : (l.p.model || ''), variant: l.v ? l.v.label : '', quantity: l.qty })) };
     const text = toText(enq);
     enquiries.save(enq);
     const wa = `https://wa.me/${B.whatsapp}?text=${encodeURIComponent(text)}`;
-    window.open(wa, "_blank");
+    track("enquiry_sent", { via: d.via, items: enq.items.length });
+    if (d.via === "mail") location.href = `mailto:${B.email}?subject=${encodeURIComponent("Quote enquiry " + ref)}&body=${encodeURIComponent(text)}`; else window.open(wa, "_blank");
     const sent = false;
     quote.clear();
     confirmView(enq, text, sent);
@@ -92,17 +95,17 @@ export async function render(root) {
 
   function toText(e) {
     const c = e.customer;
-    return [`Quote enquiry ${e.ref}`, '', `Name: ${c.name}`, c.company ? `Company: ${c.company}` : null, `Email: ${c.email}`, `Phone: ${c.phone}`, `City: ${c.city}`, '', e.items.length ? 'Products:' : null,
+    return [`Quote enquiry ${e.ref}`, '', `Name: ${c.name}`, c.company ? `Company: ${c.company}` : null, `Email: ${c.email}`, `Phone: ${c.phone}`, `Delivery location: ${c.city}`, c.projectType ? `Project type: ${c.projectType}` : null, '', e.items.length ? 'Products:' : null,
       ...e.items.map((i, n) => `${n + 1}. ${i.product} (${i.brand})${i.model ? ' - Model ' + i.model : ''}${i.variant ? ' [' + i.variant + ']' : ''} x ${i.quantity}`),
       e.requirements ? `\nRequirements: ${e.requirements}` : null, e.message ? `\nMessage: ${e.message}` : null].filter(x => x !== null).join('\n');
   }
 
   function confirmView(e, text, sent) {
     root.innerHTML = `<div class="wrap"><div class="confirm fade"><div class="tick">${icon('check')}</div><h2>Thank you, ${esc(e.customer.name.split(' ')[0])}.</h2>
-      <p class="lead" style="margin:12px auto 0;text-align:center">Your enquiry is ready in WhatsApp. Tap Send there to deliver it to Aditya Enterprises. If WhatsApp did not open, use the green button below.</p>
+      <p class="lead" style="margin:12px auto 0;text-align:center">Your enquiry is ready. In WhatsApp or your email app, tap Send to deliver it to Aditya Enterprises. If it did not open, use the buttons below.</p>
       <span class="ref">Reference ${esc(e.ref)}</span>
       <div class="sum">${e.items.slice(0, 8).map(i => `<div><span>${esc(i.product)}${i.model ? ' · ' + esc(i.model) : ''}</span><b>× ${i.quantity}</b></div>`).join('')}${e.items.length > 8 ? `<div><span>+ ${e.items.length - 8} more</span><b></b></div>` : ''}${!e.items.length ? '<div><span>General enquiry</span><b></b></div>' : ''}</div>
-      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/${B.whatsapp}?text=${encodeURIComponent(text)}">${icon('chat')} Send on WhatsApp</a><button class="btn btn-outline" type="button" id="copy">${icon('copy')} Copy enquiry</button><a class="btn btn-outline" href="#/products">Continue browsing</a></div></div></div>`;
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/${B.whatsapp}?text=${encodeURIComponent(text)}">${icon('chat')} Send on WhatsApp</a><a class="btn btn-outline" href="mailto:${B.email}?subject=${encodeURIComponent("Quote enquiry " + e.ref)}&body=${encodeURIComponent(text)}">${icon("mail")} Send by email</a><button class="btn btn-outline" type="button" id="copy">${icon('copy')} Copy enquiry</button><a class="btn btn-outline" href="#/products">Continue browsing</a></div></div></div>`;
     root.querySelector('#copy').onclick = async () => { try { await navigator.clipboard.writeText(text); toast('Enquiry copied'); } catch { toast('Copy not available'); } };
     window.scrollTo({ top: 0 });
   }

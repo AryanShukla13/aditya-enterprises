@@ -34,3 +34,30 @@ export const enquiries = {
   all() { try { return JSON.parse(localStorage.getItem(ENQ) || '[]'); } catch { return []; } },
   save(e) { try { const a = enquiries.all(); a.unshift(e); localStorage.setItem(ENQ, JSON.stringify(a.slice(0, 50))); } catch { /* ignore */ } }
 };
+
+/* Compare list (2 to 4 products) and recently viewed products, both kept on the visitor's device. */
+const CMP = 'ae.compare.v1', REC = 'ae.recent.v1';
+const rd = (k) => { try { const a = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(a) ? a : []; } catch { return []; } };
+const wr = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* ignore */ } };
+const cmpSubs = new Set();
+export const compare = {
+  all: () => rd(CMP),
+  has: id => rd(CMP).includes(id),
+  toggle(id) {
+    let a = rd(CMP);
+    if (a.includes(id)) a = a.filter(x => x !== id);
+    else { if (a.length >= 4) return false; a.push(id); }
+    wr(CMP, a); cmpSubs.forEach(f => f(a)); return true;
+  },
+  clear() { wr(CMP, []); cmpSubs.forEach(f => f([])); },
+  subscribe(f) { cmpSubs.add(f); return () => cmpSubs.delete(f); }
+};
+export const recent = {
+  all: () => rd(REC),
+  push(id) { wr(REC, [id, ...rd(REC).filter(x => x !== id)].slice(0, 12)); }
+};
+
+/* Lightweight analytics: events go to window.dataLayer (Google Tag Manager / GA4 if the site owner adds one). */
+export function track(name, data = {}) {
+  try { (window.dataLayer = window.dataLayer || []).push({ event: name, ...data }); if (window.gtag) window.gtag('event', name, data); } catch { /* ignore */ }
+}

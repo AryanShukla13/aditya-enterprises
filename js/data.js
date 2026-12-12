@@ -11,7 +11,7 @@ export async function loadCatalog() {
   const catMap = new Map(raw.categories.map(c => [c.id, c]));
   const brandMap = new Map(raw.brands.map(b => [b.id, b]));
   // pre-compute a lowercase search haystack per product (includes every model number)
-  raw.products.forEach(p => { p._hay = [p.name, p.brand, p.family, p.sub, ...(p.variants || []).map(v => v.model + ' ' + v.label)].join(' ').toLowerCase(); });
+  raw.products.forEach(p => { p._hay = [p.name, p.brand, p.family, p.sub, p.model || "", p.specs?.["Catalogue number"] || "", ...(p.variants || []).map(v => v.model + " " + v.label)].join(' ').toLowerCase(); });
   db = { ...raw, byId, catMap, brandMap };
   return db;
 }
@@ -22,14 +22,18 @@ export const category = id => db.catMap.get(id);
 export const brand = id => db.brandMap.get(id);
 export const subName = (cat, sub) => (db.catMap.get(cat)?.subs.find(s => s[0] === sub) || [])[1] || '';
 
-export function query({ cat, sub, brand: b, q, sort } = {}) {
+export function query({ cat, sub, brand: b, q, sort, watt, cct, volt } = {}) {
   let list = db.products;
   if (cat) list = list.filter(p => p.cat === cat);
   if (sub) list = list.filter(p => p.sub === sub);
   if (b) list = list.filter(p => p.brand === b);
+  if (watt) list = list.filter(p => watts(p).includes(watt));
+  if (cct) list = list.filter(p => ccts(p).includes(cct));
+  if (volt) list = list.filter(p => volts(p).includes(volt));
   if (q) { const t = q.toLowerCase().split(/\s+/).filter(Boolean); list = list.filter(p => t.every(w => p._hay.includes(w))); }
   list = list.slice();
   if (sort === 'name-desc') list.sort((a, c) => c.name.localeCompare(a.name));
+  else if (sort === "cat") list.sort((a, c) => (a.cat + a.sub).localeCompare(c.cat + c.sub) || a.name.localeCompare(c.name));
   else if (sort === 'name') list.sort((a, c) => a.name.localeCompare(c.name));
   return list;
 }
@@ -46,3 +50,9 @@ export function related(p, n = 4) {
   const score = x => (x.family && x.family === p.family ? 2 : 0) + (x.brand === p.brand ? 1 : 0);
   return db.products.filter(x => x.id !== p.id && x.cat === p.cat && x.sub === p.sub).sort((a, b) => score(b) - score(a)).slice(0, n);
 }
+
+/* Facets used by the catalogue filters. Values come from the variants and spec tables. */
+export const watts = p => [...new Set((p.variants || []).map(v => v.watts).filter(Boolean))];
+export const ccts = p => [...new Set((p.variants || []).map(v => v.cct).filter(Boolean))];
+export const volts = p => { const v = p.specs?.['Voltage range']; return v ? [v.trim()] : []; };
+export const facet = (list, fn) => [...new Set(list.flatMap(fn))].sort((a, b) => (parseFloat(a) || 0) - (parseFloat(b) || 0) || a.localeCompare(b));

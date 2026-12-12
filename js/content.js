@@ -5,7 +5,7 @@
 export const CATS = [
   { id: 'lighting', name: 'Lighting Solutions', img: 'assets/categories/cat-lighting', brands: 'Panasonic Lighting', link: '#/products/lighting',
     line: 'Illuminate every corner with thoughtfully selected lighting for modern homes and commercial spaces.',
-    items: ['LED & decorative bulbs', 'COB lights & spotlights', 'LED panel lights', 'Surface & recessed lights', 'Battens & tube lights', 'Strip & rope lights'],
+    items: ['LED & decorative bulbs', 'COB lights & spotlights', 'LED panel lights', 'Surface & recessed lights', 'Battens & tube lights', 'Strip & rope lights', 'Outdoor & decorative lights'],
     range: [['COB Spotlights', 'Focused architectural lighting', '#/products/lighting/cob', 'pan-17'], ['LED Bulbs', 'Energy-efficient illumination', '#/products/lighting/bulbs', 'pan-98'], ['Panel Lights', 'Clean, uniform light', '#/products/lighting/panel', 'pan-9'], ['Strip & Rope Lights', 'Cove and accent glow', '#/products/lighting/rope', 'pan-78']] },
   { id: 'switches', name: 'Switches & Sockets', img: 'assets/categories/cat-switches', brands: 'Legrand', link: '#/products/switches',
     line: 'Premium modular switches, sockets and plates that look as good as the walls they sit on.',

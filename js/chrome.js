@@ -1,6 +1,6 @@
 /* Persistent page chrome: header, mobile drawer, search overlay, footer, mobile action bar. */
 import { BUSINESS as B } from './config.js';
-import { quote } from './store.js';
+import { quote, compare } from './store.js';
 import { catalog, query, modelLabel, brand } from './data.js';
 import { $, $$, esc, icon } from './ui.js';
 import { CATS, SPACES } from './content.js';
@@ -22,7 +22,7 @@ export function mountChrome() {
           ${SPACES.map(s => `<a href="#/spaces/${s.id}"><span class="dd-thumb"><img src="${s.img}-sm.webp" alt="" loading="lazy"></span><span><b>${esc(s.name)}</b><small>${esc(s.tag)}</small></span></a>`).join('')}
           <a class="dd-all" href="#/showroom">Visit the showroom ${icon('arrow')}</a>
         </div></div></div>
-      <a href="#/gallery" data-nav="gallery">Gallery</a>
+      <a href="#/projects" data-nav="projects">Projects</a><a href="#/gallery" data-nav="gallery">Gallery</a>
       <a href="#/brands" data-nav="brands">Brands</a><a href="#/about" data-nav="about">About Us</a><a href="#/contact" data-nav="contact">Contact Us</a>
     </nav>
     <div class="hdr-actions">
@@ -37,7 +37,7 @@ export function mountChrome() {
     <nav><a href="#/">Home</a>
       <details><summary>Products ${icon('chev', 'chev')}</summary><div class="sub"><a href="#/products">All products</a>${CATS.map(c => `<a href="${c.link}">${esc(c.name)}</a>`).join('')}</div></details>
       <details><summary>Explore by Space ${icon('chev', 'chev')}</summary><div class="sub"><a href="#/spaces">All spaces</a>${SPACES.map(s => `<a href="#/spaces/${s.id}">${esc(s.name)}</a>`).join('')}</div></details>
-      <a href="#/showroom">Showroom</a><a href="#/gallery">Gallery</a><a href="#/brands">Brands</a><a href="#/about">About Us</a><a href="#/contact">Contact Us</a></nav>
+      <a href="#/showroom">Showroom</a><a href="#/projects">Projects</a><a href="#/gallery">Gallery</a><a href="#/brands">Brands</a><a href="#/about">About Us</a><a href="#/contact">Contact Us</a></nav>
     <a class="btn btn-primary btn-block" href="#/quote">Request a Quote <span class="badge on" data-qcount style="position:static;transform:none;margin-left:4px;background:#fff;color:var(--maroon)">0</span></a>
     <div class="phones" style="margin-top:16px">${B.phones.slice(0, 2).map(p => `<a href="tel:${p.tel}">${icon('phone')} ${p.display}</a>`).join('')}</div></div>`;
 
@@ -49,7 +49,7 @@ export function mountChrome() {
       <div class="socials">${[['facebook', 'Facebook'], ['insta', 'Instagram'], ['youtube', 'YouTube']].map(([k, n]) => `<a href="${B.social[k === 'insta' ? 'instagram' : k] || '#/contact'}" aria-label="${n}" ${B.social[k === 'insta' ? 'instagram' : k] ? 'target="_blank" rel="noopener"' : ''}>${icon(k)}</a>`).join('')}</div></div>
     <div><h4>Products</h4><ul>${CATS.map(c => `<li><a href="${c.link}">${esc(c.name)}</a></li>`).join('')}</ul></div>
     <div><h4>Explore by Space</h4><ul>${SPACES.map(s => `<li><a href="#/spaces/${s.id}">${esc(s.name)}</a></li>`).join('')}</ul></div>
-    <div><h4>Brands & More</h4><ul>${brands.map(b => `<li><a href="#/brands/${b.id}">${esc(b.name)}</a></li>`).join('')}<li><a href="#/showroom">Showroom</a></li><li><a href="#/gallery">Gallery</a></li><li><a href="#/about">About Us</a></li></ul></div>
+    <div><h4>Brands & More</h4><ul>${brands.map(b => `<li><a href="#/brands/${b.id}">${esc(b.name)}</a></li>`).join('')}<li><a href="#/showroom">Showroom</a></li><li><a href="#/projects">Projects</a></li><li><a href="#/gallery">Gallery</a></li><li><a href="#/about">About Us</a></li></ul></div>
     <div><h4>Contact</h4><ul><li>${esc(B.address)}</li>${B.phones.map(p => `<li><a href="tel:${p.tel}">${p.display}</a></li>`).join('')}<li><a href="mailto:${B.email}">${esc(B.email)}</a></li></ul></div></div>
     <div class="copy"><span>© ${new Date().getFullYear()} Aditya Enterprises. All brand names and logos belong to their respective owners.</span><span>Prices on request. Please request a quote.</span></div></div>`;
 
@@ -59,6 +59,11 @@ export function mountChrome() {
   wa.href = `https://wa.me/${B.whatsapp}?text=${encodeURIComponent("Hello Aditya Enterprises, I would like to enquire about your products.")}`;
   wa.innerHTML = `<svg viewBox="0 0 32 32" width="30" height="30" fill="#fff" aria-hidden="true"><path d="M16.003 3C8.83 3 3 8.83 3 16c0 2.29.6 4.52 1.74 6.49L3 29l6.68-1.7A12.95 12.95 0 0 0 16 29c7.17 0 13-5.83 13-13S23.17 3 16.003 3zm0 23.7c-1.95 0-3.86-.52-5.53-1.5l-.4-.23-3.96 1.01 1.05-3.86-.26-.4A10.67 10.67 0 0 1 5.3 16c0-5.9 4.8-10.7 10.7-10.7S26.7 10.1 26.7 16s-4.8 10.7-10.7 10.7zm5.87-8c-.32-.16-1.9-.94-2.2-1.05-.3-.1-.5-.16-.72.16-.22.32-.83 1.05-1.02 1.26-.19.22-.37.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.5.14-.66.14-.14.32-.37.48-.56.16-.19.22-.32.32-.54.1-.22.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.62-.52-.54-.72-.55h-.62c-.22 0-.56.08-.85.4-.3.32-1.12 1.1-1.12 2.68s1.15 3.1 1.3 3.32c.16.22 2.26 3.45 5.47 4.84.76.33 1.36.52 1.82.67.77.24 1.46.2 2.01.12.61-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.3-.21-.62-.37z"/></svg>`;
   document.body.appendChild(wa);
+
+  /* compare bar */
+  const cb = document.createElement("div"); cb.className = "cmp-bar"; document.body.appendChild(cb);
+  const paintCmp = () => { const n = compare.all().length; cb.classList.toggle("on", n > 0 && !location.hash.startsWith("#/compare")); cb.innerHTML = `<span><b>${n}</b> selected to compare</span><a class="btn btn-gold btn-sm" href="#/compare">Compare</a><button type="button" aria-label="Clear comparison">×</button>`; cb.querySelector("button").onclick = () => { compare.clear(); $$("[data-cmp]").forEach(c => { c.checked = false; }); }; };
+  compare.subscribe(paintCmp); addEventListener("hashchange", paintCmp); paintCmp();
 
   /* quote counter */
   const paint = () => $$('[data-qcount]').forEach(el => { const n = quote.count(); el.textContent = n; el.classList.toggle('on', n > 0 || el.closest('.drawer')); });

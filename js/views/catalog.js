@@ -1,6 +1,7 @@
 /* Catalogue: all products, a category, a sub-category, or a brand. Filters live in the URL. */
-import { catalog, query, category, brand, countBy, product } from '../data.js';
-import { esc, icon, setMeta, productCard, bindAdd, reveal } from '../ui.js';
+import { catalog, query, category, brand, countBy, product, facet, watts, ccts, volts } from '../data.js';
+import { esc, icon, setMeta, productCard, bindAdd, reveal, recentStrip } from "../ui.js";
+import { track } from "../store.js";
 import { CATS, APPLICATIONS, catOfRoute } from '../content.js';
 
 const PAGE = 24;
@@ -13,7 +14,7 @@ export async function render(root, { args, params }) {
   const { categories, brands } = catalog();
   if (catId && !cat && !brandOnly) { root.innerHTML = `<div class="wrap"><div class="empty-state"><h3>Category not found</h3><a class="btn btn-primary" href="#/products">All products</a></div></div>`; return; }
 
-  const state = { sub: subId || '', brand: brandOnly ? brandOnly.id : (params.brand || ''), q: params.q || '', sort: params.sort || 'name', shown: PAGE };
+  const state = { sub: subId || '', brand: brandOnly ? brandOnly.id : (params.brand || ''), q: params.q || '', sort: params.sort || "name", watt: "", cct: "", volt: "", shown: PAGE };
   const xc = cat ? catOfRoute(cat.id, subId) : null;
   const title = brandOnly ? brandOnly.name : xc ? xc.name : cat ? cat.name : 'All Products';
   const blurb = brandOnly ? brandOnly.blurb : xc ? xc.line : cat ? cat.blurb : 'Six ranges from brands you trust. Pick a category, or search the full catalogue by name or model number.';
@@ -43,8 +44,10 @@ export async function render(root, { args, params }) {
     <div class="toolbar"><div class="tb-row">
       <label class="field-search">${icon('search')}<span class="sr">Search this list</span><input id="f-q" type="search" placeholder="Search by name or model number" value="${esc(state.q)}" autocomplete="off"></label>
       ${!brandOnly && Object.keys(brandCounts).length > 1 ? `<select class="select" id="f-brand" aria-label="Filter by brand"><option value="">All brands</option>${brands.filter(b => brandCounts[b.id]).map(b => `<option value="${b.id}" ${state.brand === b.id ? 'selected' : ''}>${esc(b.name)} (${brandCounts[b.id]})</option>`).join('')}</select>` : ''}
-      <select class="select" id="f-sort" aria-label="Sort products"><option value="name">Name A to Z</option><option value="name-desc">Name Z to A</option></select>
+      ${facetSel("f-watt", "Wattage", facet(baseList, watts))}${facetSel("f-cct", "Colour temperature", facet(baseList, ccts))}${facetSel("f-volt", "Voltage", facet(baseList, volts))}
+      <select class="select" id="f-sort" aria-label="Sort products"><option value="name">Name A to Z</option><option value="name-desc">Name Z to A</option><option value="cat">Category</option></select>
     </div></div>
+    ${!cat && !brandOnly ? recentStrip() : ""}
     <p class="result-count" id="count" aria-live="polite"></p>
     <div class="pgrid" id="grid"></div>
     <div class="more-row" id="more"></div>
@@ -54,7 +57,7 @@ export async function render(root, { args, params }) {
 
   const grid = root.querySelector('#grid'), count = root.querySelector('#count'), more = root.querySelector('#more');
   function draw() {
-    const list = query({ cat: cat?.id, sub: state.sub, brand: state.brand, q: state.q, sort: state.sort });
+    const list = query({ cat: cat?.id, sub: state.sub, brand: state.brand, q: state.q, sort: state.sort, watt: state.watt, cct: state.cct, volt: state.volt });
     const subLabel = state.sub && cat ? cat.subs.find(s => s[0] === state.sub)?.[1] : '';
     count.textContent = `${list.length} ${list.length === 1 ? 'product' : 'products'}${subLabel ? ' in ' + subLabel : ''}${state.q ? ` matching “${state.q}”` : ''}`;
     if (!list.length) {
@@ -70,8 +73,13 @@ export async function render(root, { args, params }) {
   draw();
   bindAdd(grid);
   more.addEventListener('click', e => { if (e.target.closest('#more-btn')) { state.shown += PAGE; draw(); } });
-  let t; root.querySelector('#f-q').addEventListener('input', e => { clearTimeout(t); t = setTimeout(() => { state.q = e.target.value; state.shown = PAGE; draw(); }, 140); });
+  let t; root.querySelector('#f-q').addEventListener('input', e => { clearTimeout(t); t = setTimeout(() => { state.q = e.target.value; state.shown = PAGE; draw(); if (state.q.length > 2) track("search", { term: state.q }); }, 140); });
   root.querySelector('#f-brand')?.addEventListener('change', e => { state.brand = e.target.value; state.shown = PAGE; draw(); });
+  [["watt", "#f-watt"], ["cct", "#f-cct"], ["volt", "#f-volt"]].forEach(([k, s]) => root.querySelector(s)?.addEventListener("change", e => { state[k] = e.target.value; state.shown = PAGE; draw(); }));
   root.querySelector('#f-sort').addEventListener('change', e => { state.sort = e.target.value; draw(); });
   reveal(root);
+}
+
+function facetSel(id, label, vals) {
+  return vals.length > 1 ? `<select class="select" id="${id}" aria-label="Filter by ${label.toLowerCase()}"><option value="">${label}: any</option>${vals.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('')}</select>` : '';
 }

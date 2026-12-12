@@ -1,5 +1,5 @@
 /* Shared UI helpers and reusable components. */
-import { quote } from './store.js';
+import { quote, compare, recent, track } from "./store.js";
 import { brand, modelLabel, product } from './data.js';
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -33,6 +33,7 @@ export function toast(msg, action) {
 
 export function addToQuote(id, variant = '', qty = 1) {
   quote.add(id, variant, qty);
+  track("add_to_quote", { item_id: id });
   const p = product(id);
   toast(`${p ? p.name : 'Item'} added to your quote`, { href: '#/quote', label: 'View list' });
 }
@@ -49,6 +50,7 @@ export function productCard(p) {
       <a class="pc-name" href="#/product/${esc(p.id)}">${esc(p.name)}</a>
       ${model ? `<span class="pc-model">${p.model ? 'Model ' : ''}${esc(model)}</span>` : ''}
       <p class="pc-desc">${esc(p.desc)}</p>
+      <label class="cmp"><input type="checkbox" data-cmp="${esc(p.id)}" ${compare.has(p.id) ? "checked" : ""}> Compare</label>
       <div class="pc-act"><a class="btn btn-outline" href="#/product/${esc(p.id)}">View details</a>
       <button class="btn btn-primary" type="button" data-add="${esc(p.id)}">${icon('plus')} Add to quote</button></div>
     </div></article>`;
@@ -63,6 +65,10 @@ export function bindAdd() {
     if (!b) return;
     e.preventDefault();
     addToQuote(b.dataset.add, b.dataset.variant || '', 1);
+  });
+  document.addEventListener("change", e => {
+    const c = e.target.closest("[data-cmp]"); if (!c) return;
+    if (!compare.toggle(c.dataset.cmp)) { c.checked = false; toast("You can compare up to 4 products. Remove one first.", { href: "#/compare", label: "Open" }); }
   });
 }
 
@@ -81,4 +87,19 @@ export function reveal(root = document) {
 export function lightbox(src, caption) {
   const lb = $('#lightbox'); $('img', lb).src = src; $('img', lb).alt = caption || ''; $('p', lb).textContent = caption || '';
   lb.classList.add('open'); document.body.style.overflow = 'hidden';
+}
+
+/* Recently viewed products strip (empty string when there are none). */
+export function recentStrip() {
+  const list = recent.all().map(product).filter(Boolean).slice(0, 6);
+  if (!list.length) return '';
+  return `<div class="recent"><h3>Recently viewed</h3><div class="recent-row">${list.map(p => `<a href="#/product/${esc(p.id)}"><img src="${esc(p.images[0] || '')}" alt="" loading="lazy"><span>${esc(p.name)}</span></a>`).join('')}</div></div>`;
+}
+
+/* Product structured data + canonical for search engines. Removed again on the next page. */
+export function setStructured(obj) {
+  document.getElementById('ld-page')?.remove();
+  if (!obj) return;
+  const s = document.createElement('script'); s.type = 'application/ld+json'; s.id = 'ld-page'; s.textContent = JSON.stringify(obj);
+  document.head.appendChild(s);
 }

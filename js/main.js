@@ -1,6 +1,6 @@
 import { loadCatalog } from './data.js';
 import { mountChrome, markNav } from './chrome.js';
-import { setMeta, bindAdd } from './ui.js';
+import { setMeta, bindAdd, setStructured } from './ui.js';
 
 const app = document.getElementById('app');
 let cleanup = null;
@@ -17,6 +17,8 @@ const routes = [
   [/^spaces(?:\/([\w-]+))?$/, 'spaces', 'spaces'],
   [/^showroom(?:\/([\w-]+))?$/, 'showroom', 'showroom'],
   [/^gallery$/, 'gallery', 'gallery'],
+  [/^projects$/, 'projects', 'projects'],
+  [/^compare$/, 'compare', 'products'],
   [/^contact$/, 'contact', 'contact']
 ];
 
@@ -25,6 +27,7 @@ async function render() {
   const [path, qs = ''] = raw.split('?');
   const params = Object.fromEntries(new URLSearchParams(qs));
   const hit = routes.map(([re, mod, nav]) => [re.exec(path), mod, nav]).find(r => r[0]);
+  setStructured(null);
   if (cleanup) { try { cleanup(); } catch { /* ignore */ } cleanup = null; }
   const [m, mod, nav] = hit || [null, 'notfound', ''];
   markNav(nav);
