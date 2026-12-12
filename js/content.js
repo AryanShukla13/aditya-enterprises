@@ -11,9 +11,9 @@ export const CATS = [
     line: 'Premium modular switches, sockets and plates that look as good as the walls they sit on.',
     items: ['Modular switches', 'Electrical sockets', 'USB charging sockets', 'Fan regulators', 'Switch plates', 'Modular accessories'],
     range: [['Legrand Lyncus', 'Silent, minimalist switches', '#/products/switches?q=lyncus', 'leg-677200'], ['Legrand Myrius', 'IMD designer plates', '#/products/switches?q=myrius', 'leg-679200']] },
-  { id: 'pipes', name: 'Pipes & Conduits', img: 'assets/categories/cat-pipes', brands: 'Jindal Poly Tubes Pvt. Ltd.', link: '#/products/pipes',
+  { id: 'pipes', name: 'Pipes & Conduits', img: 'assets/categories/cat-pipes', brands: 'Anchor by Panasonic · Jindal Poly Tubes', link: '#/products/pipes',
     line: 'Durable PVC conduit, casing and fittings for neat, safe wiring behind every wall.',
-    items: ['PVC conduit pipes', 'Casing & capping', 'Conduit fittings', 'Bends & couplers', 'Pipe accessories'],
+    items: ['PVC conduit pipes', 'Casing & capping', 'Junction boxes', 'Bends & couplers', 'PVC trunking', 'Pipe accessories'],
     uses: [
       ['Residential construction', ['Conduit inside walls before plastering', 'Ceiling conduit routing', 'Junction boxes and bends', 'Wiring routes from the DB to every room'], 'jp-conduit'],
       ['Commercial offices', ['Exposed ceiling conduit', 'Routes above false ceilings', 'Office lighting and power points', 'Feeds to distribution and control panels'], 'jp-bends'],

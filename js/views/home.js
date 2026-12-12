@@ -29,6 +29,7 @@ export async function render(root) {
     <a class="bs-logo" href="#/brands/jindal" aria-label="Jindal Poly Tubes Private Limited"><img src="assets/brand/logo-jindal.png" alt="Jindal Poly Tubes (JPL)"></a>
 
   </div></div></section>
+  <section class="trust-bar" aria-label="Our track record"><div class="wrap"><div class="tb-item"><b>100+</b><span>retail counters supplied</span></div><i aria-hidden="true"></i><div class="tb-item"><b>30+</b><span>projects completed</span></div></div></section>
 
   <section class="section"><div class="wrap">
     <div class="section-head reveal"><div><span class="eyebrow">Our Products</span><h2>Everything for the build,<br>from wall to ceiling.</h2></div><p>Six ranges from brands you already trust, all available from our Belanganj store with one consolidated quotation.</p></div>
@@ -56,8 +57,6 @@ export async function render(root) {
       <ul class="checks"><li>Authorised distributor for Panasonic Lighting, Anchor by Panasonic, Legrand and Jindal Poly Tubes</li><li>Genuine products with model numbers you can verify</li><li>One consolidated quotation for your whole list</li><li>Personal service from our team in Belanganj, Agra</li></ul>
       <p style="margin-top:28px"><a class="link-arrow" href="#/about">More about us ${icon('arrow')}</a></p></div>
   </div></section>
-
-  <section class="section" style="padding-top:0"><div class="wrap"><div class="trust-stats reveal"><div><b>100+</b><span>retail counters supplied</span></div><div><b>30+</b><span>projects completed</span></div></div></div></section>
 
   <section class="section" style="padding-top:0"><div class="wrap"><div class="cta-band reveal"><div><h2>Looking for something specific?</h2><p style="margin-top:12px">Share your requirements, or add products to your list, and we'll send you a customised quotation.</p></div>
     <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-gold" href="#/quote">Request a quote</a><a class="btn btn-ghost-light" href="#/contact">Talk to us</a></div></div></div></section>`;
