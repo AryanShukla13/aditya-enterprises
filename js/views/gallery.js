@@ -9,6 +9,7 @@ const ITEMS = [
   ['assets/spaces/space-bathroom', 'Homes', 'Bathroom with backlit mirror and lit niche'],
   ['assets/categories/cat-switches', 'Homes', 'Modular switch plates on a textured wall'],
   ['assets/spaces/space-hotel', 'Hospitality & Commercial', 'Hotel lobby with spiral chandelier and backlit onyx wall'],
+  ['assets/gallery/hotel-room.jpeg', 'Hospitality & Commercial', 'Hotel room entrance with warm downlights and wood-panelled walls'],
   ['assets/spaces/space-office', 'Hospitality & Commercial', 'Open-plan office with linear and panel lights'],
   ['assets/categories/cat-protection', 'Hospitality & Commercial', 'Distribution board with neatly dressed MCBs'],
   ['assets/spaces/space-construction', 'Hospitality & Commercial', 'Conduit runs and a distribution board on a construction site'],
@@ -23,6 +24,10 @@ const ITEMS = [
   ['assets/gallery/allzy-collection', 'Switches & Sockets', 'Legrand Allzy range of finishes (image: Legrand)']
 ];
 
+const hasExt = s => /\.(jpe?g|png|webp)$/i.test(s);
+const full = s => (hasExt(s) ? s : s + '.webp');
+const thumb = s => (hasExt(s) ? s : s + '-sm.webp');
+
 export async function render(root) {
   setMeta('Gallery', 'Lighting, switches, conduit and steel gates in beautifully finished homes, hotels, offices and gardens.');
   const cats = ['All', ...new Set(ITEMS.map(i => i[1]))];
@@ -31,7 +36,7 @@ export async function render(root) {
   const mas = root.querySelector('#mas');
   const draw = c => {
     const list = ITEMS.filter(i => c === 'All' || i[1] === c);
-    mas.innerHTML = list.map(([src, , cap], n) => `<button class="g-tile ${n % 5 === 0 ? 'big' : ''}" type="button" data-src="${esc(src)}.webp" data-cap="${esc(cap)}"><img src="${esc(src)}-sm.webp" alt="${esc(cap)}" loading="lazy" decoding="async"><span>${esc(cap)}</span></button>`).join('');
+    mas.innerHTML = list.map(([src, , cap], n) => `<button class="g-tile ${n % 5 === 0 ? 'big' : ''}" type="button" data-src="${esc(full(src))}" data-cap="${esc(cap)}"><img src="${esc(thumb(src))}" alt="${esc(cap)}" loading="lazy" decoding="async"><span>${esc(cap)}</span></button>`).join('');
 
   };
   draw('All');
