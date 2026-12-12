@@ -57,6 +57,8 @@ export async function render(root) {
       <p style="margin-top:28px"><a class="link-arrow" href="#/about">More about us ${icon('arrow')}</a></p></div>
   </div></section>
 
+  <section class="section" style="padding-top:0"><div class="wrap"><div class="trust-stats reveal"><div><b>100+</b><span>retail counters supplied</span></div><div><b>30+</b><span>projects completed</span></div></div></div></section>
+
   <section class="section" style="padding-top:0"><div class="wrap"><div class="cta-band reveal"><div><h2>Looking for something specific?</h2><p style="margin-top:12px">Share your requirements, or add products to your list, and we'll send you a customised quotation.</p></div>
     <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-gold" href="#/quote">Request a quote</a><a class="btn btn-ghost-light" href="#/contact">Talk to us</a></div></div></div></section>`;
 

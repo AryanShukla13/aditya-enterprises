@@ -16,6 +16,8 @@ export async function render(root) {
       <p class="lead" style="margin-top:18px">Aditya Enterprises is an authorised distributor of Panasonic Lighting, Anchor by Panasonic, Legrand and Jindal Poly Tubes, based at 6/270, Pathwari, Belanganj, Civil Lines, Agra. We supply LED lighting, modular switches and sockets, distribution boards and circuit protection, and PVC conduit, so homeowners, architects and contractors can find the right products in one place.</p>
       <p class="lead" style="margin-top:14px">Our website is designed to make that easier: explore the range, see products in real spaces and send us one consolidated enquiry.</p>
       <p style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-primary" href="#/products">Explore products</a><a class="btn btn-outline" href="#/contact">Contact us</a></p></div></div></section>
+  <section class="section" style="padding-top:0"><div class="wrap"><div class="trust-stats reveal"><div><b>100+</b><span>retail counters supplied</span></div><div><b>30+</b><span>projects completed</span></div></div></div></section>
+
   <section class="section" style="padding-top:0"><div class="wrap"><div class="section-head reveal"><div><span class="eyebrow">What we stand for</span><h2>Why customers choose us</h2></div></div>
     <div class="pillars">${pillars.map((p, i) => `<article class="pillar reveal" style="transition-delay:${(i % 3) * 70}ms">${icon(p[0])}<h4>${p[1]}</h4><p>${p[2]}</p></article>`).join('')}</div></div></section>`;
   reveal(root);
