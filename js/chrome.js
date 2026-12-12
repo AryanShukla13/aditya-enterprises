@@ -22,6 +22,7 @@ export function mountChrome() {
           ${SPACES.map(s => `<a href="#/spaces/${s.id}"><span class="dd-thumb"><img src="${s.img}-sm.webp" alt="" loading="lazy"></span><span><b>${esc(s.name)}</b><small>${esc(s.tag)}</small></span></a>`).join('')}
           <a class="dd-all" href="#/showroom">Visit the showroom ${icon('arrow')}</a>
         </div></div></div>
+      <a href="#/gallery" data-nav="gallery">Gallery</a>
       <a href="#/brands" data-nav="brands">Brands</a><a href="#/about" data-nav="about">About Us</a><a href="#/contact" data-nav="contact">Contact Us</a>
     </nav>
     <div class="hdr-actions">
@@ -36,7 +37,7 @@ export function mountChrome() {
     <nav><a href="#/">Home</a>
       <details><summary>Products ${icon('chev', 'chev')}</summary><div class="sub"><a href="#/products">All products</a>${CATS.map(c => `<a href="${c.link}">${esc(c.name)}</a>`).join('')}</div></details>
       <details><summary>Explore by Space ${icon('chev', 'chev')}</summary><div class="sub"><a href="#/spaces">All spaces</a>${SPACES.map(s => `<a href="#/spaces/${s.id}">${esc(s.name)}</a>`).join('')}</div></details>
-      <a href="#/showroom">Showroom</a><a href="#/brands">Brands</a><a href="#/about">About Us</a><a href="#/contact">Contact Us</a></nav>
+      <a href="#/showroom">Showroom</a><a href="#/gallery">Gallery</a><a href="#/brands">Brands</a><a href="#/about">About Us</a><a href="#/contact">Contact Us</a></nav>
     <a class="btn btn-primary btn-block" href="#/quote">Request a Quote <span class="badge on" data-qcount style="position:static;transform:none;margin-left:4px;background:#fff;color:var(--maroon)">0</span></a>
     <div class="phones" style="margin-top:16px">${B.phones.slice(0, 2).map(p => `<a href="tel:${p.tel}">${icon('phone')} ${p.display}</a>`).join('')}</div></div>`;
 
