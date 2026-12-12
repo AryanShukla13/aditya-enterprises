@@ -73,7 +73,7 @@ export function bindAdd() {
 }
 
 export function setMeta(title, desc) {
-  document.title = title ? `${title} · Aditya Enterprises` : 'Aditya Enterprises · Electrical, Lighting & Steel Solutions, Agra';
+  document.title = title ? `${title} · Aditya Enterprises` : 'Aditya Enterprises · Electrical & Lighting Solutions, Agra';
   const m = $('meta[name="description"]'); if (m && desc) m.setAttribute('content', desc);
 }
 

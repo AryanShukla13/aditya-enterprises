@@ -5,11 +5,11 @@ import { mountShowroom } from '../showroom-ui.js';
 const SLIDES = [
   { img: 'assets/categories/cat-lighting', eyebrow: 'Lighting Solutions', h: 'Light that turns a house into a home.', p: 'COB lights, panels, strips and decorative lighting from Panasonic, chosen to make every room feel warm and complete.', cta: ['Explore lighting', '#/products/lighting'], alt: ['Explore by space', '#/spaces'] },
   { img: 'assets/spaces/space-hotel', eyebrow: 'Hospitality & Commercial', h: 'For lobbies, offices and showrooms.', p: 'Architectural lighting, switches and distribution for spaces that welcome hundreds of people a day.', cta: ['Hotels & hospitality', '#/spaces/hotel'], alt: ['Offices & workspaces', '#/spaces/office'] },
-  { img: 'assets/categories/cat-outdoor', eyebrow: 'Outdoor & Street Lighting', h: 'Beautiful after dark.', p: 'Façade, garden, gate and street lighting built for the outdoors, plus steel gates made to measure.', cta: ['Outdoor lighting', '#/products/lighting/outdoor'], alt: ['Steel gates', '#/products/steel'] }
+  { img: 'assets/categories/cat-outdoor', eyebrow: 'Outdoor & Street Lighting', h: 'Beautiful after dark.', p: 'Façade, garden, gate and street lighting built for the outdoors.', cta: ['Outdoor lighting', '#/products/lighting/outdoor'], alt: ['All lighting', '#/products/lighting'] }
 ];
 
 export async function render(root) {
-  setMeta('', 'Aditya Enterprises, Belanganj, Agra: authorised distributor of Panasonic Lighting, Anchor by Panasonic, Legrand and Jindal Poly Tubes. Lighting, switches, conduit, distribution boards and steel gates. Request a quote.');
+  setMeta('', 'Aditya Enterprises, Belanganj, Agra: authorised distributor of Panasonic Lighting, Anchor by Panasonic, Legrand and Jindal Poly Tubes. Lighting, switches, conduit and distribution boards. Request a quote.');
 
   root.innerHTML = `
   <section class="hero hero-x" aria-roledescription="carousel" aria-label="Featured collections">

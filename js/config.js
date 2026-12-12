@@ -1,7 +1,7 @@
 /* Business configuration. Edit here: nothing else in the code needs changing. */
 export const BUSINESS = {
   name: 'Aditya Enterprises',
-  tagline: 'Electrical, Lighting & Steel Solutions',
+  tagline: 'Electrical & Lighting Solutions',
   address: '6/270, Pathwari, Belanganj, Civil Lines, Agra, Uttar Pradesh 282003',
   phones: [
     { display: '98370 20700', tel: '+919837020700' },

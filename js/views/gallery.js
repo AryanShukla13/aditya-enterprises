@@ -15,7 +15,6 @@ const ITEMS = [
   ['assets/spaces/space-construction', 'Hospitality & Commercial', 'Conduit runs and a distribution board on a construction site'],
   ['assets/spaces/space-outdoor', 'Outdoor', 'Garden with palm uplights, bollards and a lit pergola'],
   ['assets/categories/cat-outdoor', 'Outdoor', 'Villa entrance with façade, step and street lighting'],
-  ['assets/categories/cat-steel', 'Outdoor', 'Slatted steel main gate between lit stone pillars'],
   ['assets/categories/cat-pipes', 'Products', 'PVC conduit pipes, fittings and flexible conduit'],
   ['assets/gallery/legrand-living-room', 'Switches & Sockets', 'Legrand switches in a modern living room (image: Legrand)'],
   ['assets/gallery/myrius', 'Switches & Sockets', 'Legrand Myrius with a brushed metal plate (image: Legrand)'],
@@ -29,7 +28,7 @@ const full = s => (hasExt(s) ? s : s + '.webp');
 const thumb = s => (hasExt(s) ? s : s + '-sm.webp');
 
 export async function render(root) {
-  setMeta('Gallery', 'Lighting, switches, conduit and steel gates in beautifully finished homes, hotels, offices and gardens.');
+  setMeta('Gallery', 'Lighting, switches and conduit in beautifully finished homes, hotels, offices and gardens.');
   const cats = ['All', ...new Set(ITEMS.map(i => i[1]))];
   root.innerHTML = `<section class="banner"><img class="bg" src="assets/spaces/space-outdoor.webp" alt=""><div class="wrap"><nav class="crumbs"><a href="#/">Home</a><span>Gallery</span></nav><h1>Gallery</h1><p>Homes, hotels, offices and gardens finished with the products we supply.</p></div></section>
   <section class="section"><div class="wrap"><div class="gal-filter" id="gf" role="tablist">${cats.map((c, i) => `<button class="gf ${i ? '' : 'on'}" role="tab" type="button" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div><div class="gal-grid" id="mas"></div></div></section>`;

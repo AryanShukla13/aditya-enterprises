@@ -26,12 +26,9 @@ export const CATS = [
     items: ['Distribution boards', 'MCBs', 'RCCBs', 'IP65 cabinets', 'DB accessories'],
     range: [['DX3 MCBs', 'Everyday circuit protection', '#/products/protection/mcbs', 'leg-408590'], ['DX3 RCCBs', 'Shock protection', '#/products/protection/rccbs', 'leg-411851'], ['Dizly Boards', 'Distribution boards in matt white', '#/products/protection/distribution-boards', 'leg-spn-20'], ['Plexo3 Cabinets', 'IP65 for harsh locations', '#/products/protection/enclosures', 'leg-601833']] },
   { id: 'outdoor', name: 'Outdoor & Street Lighting', short: 'Outdoor Lighting', img: 'assets/categories/cat-outdoor', brands: 'Panasonic Lighting', link: '#/products/lighting/outdoor',
-    line: 'Light up façades, gardens, gates and streets with lighting built for the outdoors.',
+    line: 'Light up façades, gardens, and streets with lighting built for the outdoors.',
     items: ['Flood lights', 'Street lights', 'Gate & bulkhead lights', 'Wall-mounted outdoor lights', 'Step lights', 'Façade lighting'],
-    range: [['Street Lights', 'Roads, pathways and campuses', '#/product/pan-56', 'pan-56'], ['Flood Lights', 'Façades, signs and grounds', '#/product/pan-55', 'pan-55'], ['Elevation Lights', 'Grazing light on walls', '#/product/pan-67', 'pan-67'], ['Step Lights', 'Safe, soft light on stairs', '#/product/pan-61', 'pan-61']] },
-  { id: 'steel', name: 'Steel Gates & Furniture', img: 'assets/categories/cat-steel', brands: 'Custom fabrication', link: '#/products/steel',
-    line: 'Strong, elegant steel gates, grills and furniture, made to measure for your home.',
-    items: ['Main entrance gates', 'Steel safety gates', 'Steel grills & railings', 'Steel furniture', 'Custom fabrication'] }
+    range: [['Street Lights', 'Roads, pathways and campuses', '#/product/pan-56', 'pan-56'], ['Flood Lights', 'Façades, signs and grounds', '#/product/pan-55', 'pan-55'], ['Elevation Lights', 'Grazing light on walls', '#/product/pan-67', 'pan-67'], ['Step Lights', 'Safe, soft light on stairs', '#/product/pan-61', 'pan-61']] }
 ];
 
 const BASE_SPACES = [
@@ -66,10 +63,10 @@ const BASE_SPACES = [
     picks: [['Base light (office panel)', 'pan-13'], ['Base light 1x1', 'pan-14'], ['LED panel light', 'pan-11'], ['Step panel', 'pan-12'], ['Rimless surface panel', 'pan-9'], ['Linear COB light', 'pan-20'], ['LED batten', 'pan-84'], ['Hyper batten', 'pan-82'], ['Pro batten', 'pan-83'], ['Aluminium batten', 'pan-86'], ['Downlight', 'pan-43'], ['Tri-CCT downlight', 'pan-40'], ['Modular switches', 'leg-573400'], ['6/16A sockets', 'leg-677229'], ['Network socket RJ45', 'leg-677265'], ['USB charger', 'leg-677289'], ['TPN distribution board', 'leg-tpn-20'], ['MCB', 'leg-408592'], ['RCCB', 'leg-411852'], ['Time switch', 'leg-412631']],
     cats: ['lighting', 'switches', 'protection'] },
   { id: 'outdoor', name: 'Outdoor Spaces', img: 'assets/spaces/space-outdoor', show3d: 'outdoor',
-    tag: 'Gardens, façades and gates that glow after dark.',
+    tag: 'Gardens, façades and entrances that glow after dark.',
     intro: 'Uplight trees and stone walls, mark paths and steps for safety, light the gate and entrance, and string warm lights over the terrace. Every outdoor fitting here is rated for the weather.',
     picks: [['Flood light', 'pan-55'], ['Aluminium flood light', 'pan-53'], ['Street light', 'pan-56'], ['Sensor street light', 'pan-59'], ['Bulkhead light', 'pan-62'], ['Step light', 'pan-61'], ['Garden up-down light', 'pan-66'], ['Up-down wall light', 'pan-69'], ['K-type up-down light', 'pan-64'], ['Façade elevation light', 'pan-67'], ['Elevation light (2 way)', 'pan-68'], ['Decorative string light', 'pan-79'], ['Rope light', 'pan-73'], ['Dyna wall light', 'pan-70'], ['IP65 cabinet', 'leg-601833'], ['RCBO', 'leg-411324'], ['Isolator', 'leg-406500'], ['PVC conduit', 'jp-conduit']],
-    cats: ['outdoor', 'steel'] },
+    cats: ['outdoor'] },
   { id: 'construction', name: 'Construction & Infrastructure', img: 'assets/spaces/space-construction', show3d: 'street',
     tag: 'Everything that goes behind the walls, done right.',
     intro: 'For builders and contractors: PVC conduit and fittings for neat, safe cable runs, distribution boards for every floor, and street and area lighting to finish the site.',
@@ -129,8 +126,7 @@ export const APPLICATIONS = [
   ['Modular switches', 'Every room and workspace', '#/products/switches'],
   ['MCBs and DBs', 'Electrical rooms, homes, offices', '#/products/protection'],
   ['PVC conduits', 'Walls, ceilings, parking, commercial spaces', '#/products/pipes'],
-  ['Casing & capping', 'Surface wiring installations', '#/product/jp-casing'],
-  ['Steel gates', 'Villas, factories, residential entrances', '#/products/steel']
+  ['Casing & capping', 'Surface wiring installations', '#/product/jp-casing']
 ];
 
 export const cat = id => CATS.find(c => c.id === id);
